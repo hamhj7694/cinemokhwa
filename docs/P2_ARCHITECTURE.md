@@ -46,6 +46,34 @@
 
 세부 규격: [ADAPTIVE_PREVIS.md](design/ADAPTIVE_PREVIS.md) · [P2_CONTRACTS](P2_CONTRACTS.md) · [실험 계획](experiments/P2_PREVIS_VALIDATION.md).
 
+## 2026-12-03 Vibe Video 사용자 제작·수정 계층
+
+기존 `A Planner → B Identity → C Previs → D Appearance → E LTX → F Verify → G Assemble` **생성 단계는 유지**하되 상단에 `Intent Director → Storyboard Variants → Approval`, 후단에 `Timeline/ROI Edit → Version/QA`를 추가하는 **목표 설계**다.
+
+```text
+Input (plain language | refs images/video | first/last frame | assets)
+   ↓ Vibe Director: explicit facts / hard constraints / soft prefs / inferred assumptions
+   ↓ whole story plan + per-scene 1..3 shot variants (angle/camera/action rationale)
+   ↓ storyboard preview (low-cost) / choose ONE variant per scene
+   ↓ project/scene/keyshot approval + locks
+   ↓ existing A..G P2 rendering pipeline, critical shots first
+   ↓ full or selected shot/timeline assembly
+   ↓ EDIT ROUTER (temporal interval | spatial ROI | combined | brand product exact)
+   ↓ object mask track / optional inpaint or compositing / boundary QA
+   ↓ versioned result + human review + export
+```
+
+- `scene_id`: 사건·인물·이야기 의미, `variant_id`: 같은 장면의 대안(1~3), `shot_id`: 선택 후 실제 제작 단위, `edit_id`: 이전 영상에 가하는 변경; 서로 구분.
+- 계획 승인과 렌더 단계 상태 분리. 인물/브랜드/외형/카메라 잠금 범위가 다르고 수정 영향도에 맞게 선택적 캐시 무효화.
+- 후보 3개는 **3개 비디오 렌더 명령이 아님**. 1~3개 콘티/이미지 미리보기 후 승인된 안만 영상. 명시적 요청이 있으면 복수 비디오 후보 생성도 허용하되 시간/VRAM 비용 안내.
+- 자연어 감독 번역은 LLM의 자유로운 과장·새 사건 추가가 아니라, 사용자 **명시 조건 → 전문 연출 후보 → 사용자가 쉽게 수정·승인**하는 구조.
+- 수정 라우터는 **time** 구간 재생성, **space** 이미지/영상 mask 추적 후 ROI 편집, **time+space** 복합 제약, 정확한 광고 제품 치환을 구분.
+- 광고 소품의 정확한 로고/패키지는 **asset 기반 추적·합성 우선**, generative inpainting은 완벽 복제·배경 보존을 보장하지 않음.
+- LTX 공식 in/outpainting·SAM2 추적·start/end-frame 기능 존재와 **씨네목화 로컬 코드/가중치/VRAM 및 품질 검증**은 별개. 미지원 경로를 자동 성공 대체 경로로 오인 금지.
+- H1에서 기획/선택/승인 상태·mock workflow를 먼저 구축하고, 실제 모델·웹 UI 연결은 P2 단일 샷 검증 결과를 반영한다.
+
+정본: [VIBE_VIDEO_WORKFLOW](design/VIBE_VIDEO_WORKFLOW.md) · [VIBE_DIRECTOR_A0_A1](specs/VIBE_DIRECTOR_A0_A1.md) · [STORYBOARD_VARIANTS_A1_A6](specs/STORYBOARD_VARIANTS_A1_A6.md) · [NONDESTRUCTIVE_EDIT](specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md).
+
 ## 구현/계획 대조
 
 | 경계 | 기존 코드/근거 | P2 신규 작업 |
