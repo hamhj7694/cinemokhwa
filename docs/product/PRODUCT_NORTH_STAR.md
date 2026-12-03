@@ -57,7 +57,7 @@
 
 [기술 조사](../operations/TECH_RADAR_AND_EVALUATION.md) · [오너 승인](../operations/OWNER_DECISION_GATES.md) · [에이전트 작업 지침](../operations/AGENT_EXECUTION_PLAYBOOK.md).
 
-## 8. 관련 정본## 7. 관련 정본
+## 8. 관련 정본
 
 - [원 기획 보존](ORIGINAL_SCOPE_TRACEABILITY.md) · [공통 제작 구조](../architecture/CREATION_EXPERIENCE_SYSTEM.md)
 - [AI 감독 대화 명세](../specs/DIRECTOR_DIALOGUE_A0_A1.md) · [제작 모드 전략](../specs/MULTIMODE_CREATION_STRATEGY.md)
