@@ -119,6 +119,16 @@ H4 [다객체/프레임 앵커] → H5 [다샷/연결/속도] → H6 [API·UI/�
 
 정본: [단계별 실행 순서](operations/BUILD_SEQUENCE_2026-12-03.md) · [제품 전체 기능 보존](product/ORIGINAL_SCOPE_TRACEABILITY.md) · [QA](experiments/VIBE_DIRECTOR_ACCEPTANCE.md).
 
+## 2026-12-03 최신 기술·AI 에이전트 실행 정책 (기능 추가보다 기존 목표 검증)
+
+**중요한 결정은 제품 오너 승인 필요.** 이미 확정한 사용자 가치(바이브영상, 실사/2D/3D, 음성, 1~3 콘티·승인·수정)를 유지하면서, 구현 후보는 최신 공식 자료·라이선스·RTX 3060 12GB 품질/시간/VRAM 결과를 조사·비교한다. **새 모델 자동 기본값 전환 금지**.
+
+- **H-032:** '이전 좋았던 결과가 더 나았다'라는 회귀 문제를 실제 영상·키프레임·모델 설정으로 먼저 재현/분리 분석.
+- **H-002 / H-024 / H-033:** GPU 없는 감독·질문·콘티·계약 mock으로 가장 중요한 사용자 경험 먼저 검증.
+- 모든 H-###의 **기술 구현/모델 비교 시** [TECH_RADAR_AND_EVALUATION](operations/TECH_RADAR_AND_EVALUATION.md)의 후보·근거·성능/라이선스 표를 작성. 사용자 승인 필요 범위는 [OWNER_DECISION_GATES](operations/OWNER_DECISION_GATES.md)에 따라 판단.
+- 개발 에이전트 **OpenCode(Big Pickle) vs Codex는 아직 미정**. [AGENT_EXECUTION_PLAYBOOK](operations/AGENT_EXECUTION_PLAYBOOK.md)에서 도구 독립 계약과 실험 비교 기준을 정의. 도구 선정 때문에 계획 문서를 중복 작성하지 않는다.
+- 기존 H-001~H-039와 원기획은 유지. 새로운 연구 항목은 **기능 요청이 아닌, 기존 티켓의 판단/검증 작업**으로 진행하고 불필요한 신규 기능을 추가하지 않는다.
+
 ## 마일스톤별 exit gate
 
 ### H0: 기획·준비

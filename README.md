@@ -16,6 +16,19 @@
 ---
 
 
+## 2026-12-03 개발 운영 원칙 — 최신 기술을 검증해서 적용
+
+**제품 목표는 고정, 기술 선택은 열려 있어.** AI 감독형 바이브영상/고품질 실사·2D·3D 구현을 위해 새 모델·워크플로·제작 기술을 지속적으로 조사하지만 **최신 모델이라고 자동 적용하지는 않음**. 실제 영상 품질·일관성·제어·속도·VRAM·라이선스·기존 경로 회귀를 비교하고, **중요한 기술·브랜드·비용·데이터 결정은 제품 오너의 승인을 받아야 함**.
+
+**AI 코딩 에이전트는 미선정:** 기존 개발을 시작한 OpenCode(Big Pickle)와 Codex 모두 후보. GitHub·`AGENTS.md`·입출력 계약·작은 브랜치 PR을 공통으로 사용하고, 이주 여부는 이후 실험/오너 결정. 이미 만든 로컬 OpenCode 세팅이나 미커밋 작업은 자동 대체·삭제하지 않음.
+
+- [기술 후보 최신 조사·검증 규칙](docs/operations/TECH_RADAR_AND_EVALUATION.md)
+- [중요 결정의 오너 승인 기준](docs/operations/OWNER_DECISION_GATES.md)
+- [OpenCode·Codex 중립 에이전트 실행 지침](docs/operations/AGENT_EXECUTION_PLAYBOOK.md)
+- [전체 개발 우선순위](docs/operations/BUILD_SEQUENCE_2026-12-03.md)
+
+**다음 구현:** 이전/최근 영상의 화질 회귀를 비교하는 H-032와 AI 감독·콘티·승인 계약 mock(H-002/H-024/H-033)부터 진행. 현재 영상 모델·애니메이션 새 기능이 완성됐다는 뜻은 아님.
+
 ## 2026-11-28 P2 프리비즈 개선 사항 (계획 / 미구현)
 
 - 샷마다 **`coarse`(기본 실험 가설), `joint_lite`(필요 접촉·관절), `none`(비교), `geometry_rerender`(연구)** 중 필요한 최소한의 3D 형태를 선택하는 **Adaptive Previs** 설계 추가.
