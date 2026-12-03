@@ -1,0 +1,57 @@
+{
+  "schema_version": "p2.storyboard.v1",
+  "project_id": "proj-demo",
+  "variant_count_default": 1,
+  "scenes": [
+    {
+      "scene_id": 1,
+      "intent_id": "req-001",
+      "variant_count": 3,
+      "locked_facts": [
+        "person:char-01",
+        "place:alley",
+        "turns around"
+      ],
+      "variants": [
+        {
+          "variant_id": "scene-01-vA",
+          "angle": "side",
+          "framing": "wide",
+          "camera_motion": "static",
+          "blocking": "walks forward",
+          "emotional_focus": "isolation",
+          "lens_intent": "wide perspective",
+          "rationale": "shows the space around the person",
+          "status": "draft",
+          "preview_uri": null
+        },
+        {
+          "variant_id": "scene-01-vB",
+          "angle": "rear",
+          "framing": "medium",
+          "camera_motion": "tracking",
+          "blocking": "walks forward then turns",
+          "emotional_focus": "suspense",
+          "lens_intent": "natural perspective",
+          "rationale": "follows the person and delays the reveal",
+          "status": "draft",
+          "preview_uri": null
+        },
+        {
+          "variant_id": "scene-01-vC",
+          "angle": "front",
+          "framing": "close-up",
+          "camera_motion": "handheld",
+          "blocking": "turns toward camera",
+          "emotional_focus": "fear",
+          "lens_intent": "shallow focus",
+          "rationale": "emphasizes the emotional turn",
+          "status": "draft",
+          "preview_uri": null
+        }
+      ],
+      "selected_variant_id": "scene-01-vB",
+      "approval": "selected"
+    }
+  ]
+}

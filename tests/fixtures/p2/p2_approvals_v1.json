@@ -1,0 +1,22 @@
+{
+  "schema_version": "p2.approvals.v1",
+  "project_id": "proj-demo",
+  "state": "approved_for_keyshot",
+  "events": [
+    {
+      "event_id": "evt-001",
+      "type": "variant_selected",
+      "actor": "owner",
+      "at": "2026-12-03T00:00:00Z"
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "shot-001",
+      "scene_id": 1,
+      "variant_id": "scene-01-vB",
+      "source_version_id": "v0",
+      "approval": "approved_for_keyshot"
+    }
+  ]
+}
