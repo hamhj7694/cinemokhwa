@@ -33,6 +33,18 @@
 
 기준: [ADAPTIVE_PREVIS.md](design/ADAPTIVE_PREVIS.md) · [ADR-001](adr/ADR-001-adaptive-previs.md) · [P2_PREVIS_VALIDATION.md](experiments/P2_PREVIS_VALIDATION.md). 신규 실험/역할 H-021/022/023은 [로드맵](P2_ROADMAP.md).
 
+## 2026-12-03 사용자 제작 경험 — '바이브영상' 기획 추가 (미구현)
+
+네 가지 운영 원칙: **입력 의도와 레퍼런스를 정확하게 이해 → 영상 전 기획·콘티·승인 → 승인된 핵심 키샷부터 생성 → 전체/시간/객체 선택적 수정·품질 검증**.
+- 비전공자가 '느낌'으로 말하면 AI는 일상어를 촬영/연출 제안으로 **번역**. 명시적 요청, AI 기본 가정, 필요한 질문을 구별한다.
+- 각 **장면별 1~3개 구도/각도/감정·카메라 연출안**. 후보는 저비용 콘티/이미지로 비교하고 선택한 `variant_id`만 `shot_id`로 본 렌더한다(명시적 3개 영상 비교는 예외).
+- 시간 구간(타임라인 컷/retake), 공간/객체(마스크/추적/인페인팅 또는 합성), 결합 편집. 원본 보존·승인·롤백/캐시 필수.
+- 광고 상품 교체는 로고·상품 라벨·SKU가 정확해야 하므로 **실제 에셋 보존/합성 우선**, 생성형 영상만으로 브랜드 일치 보장 불가.
+- 기존 H6 전체 UI 개발을 성급히 시작하지 않되 **GPU 없는 사전기획·연출 후보·승인 상태**는 H1 기획/계약 mock에 반영.
+
+자세히: [VIBE_VIDEO_WORKFLOW](design/VIBE_VIDEO_WORKFLOW.md) · [ADR-002](adr/ADR-002-vibe-video-production.md) · [P2_ROADMAP](P2_ROADMAP.md) 신규 H-024~031.
+**현재 기능 미구현, 각 모델 호환·시간·영상 품질 미측정.**
+
 ## 고정 환경과 운영 경계
 - Windows 10 Pro, Intel i5-10500, 32GB RAM, RTX 3060 **12GB VRAM**.
 - GPU를 크게 쓰는 생성 단계는 동시에 실행하지 말고 직렬화. 테스트도 동일.
