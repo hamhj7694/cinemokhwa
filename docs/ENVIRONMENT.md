@@ -85,12 +85,13 @@ C:\Users\mbc\mokhwa\
 | **M-B** | SAM2 `hiera_large` | ~0.9GB | ❌ | Apache-2.0 | ~2GB |
 | **M-B** | SDXL 인페인팅 (가린 영역 복원) | ~6.9GB | ❌ | 확인 필요 | ~7GB |
 | **M-B·M-C** | Blender 4.2 LTS 포터블 + Rigify | ~0.4GB | ❌ | GPL-2.0+ (도구) | 3–6GB |
-| **M-C** | TRELLIS.2-4B (이미지→3D) | ~8GB+ | ❌ | 확인 필요(Q9) | **10GB+ (위험)** |
-| **M-C** | Hunyuan3D-2.1 (보조) | ~7GB | ❌ | 확인 필요(Q9) | ~8GB |
+| **M-C** | TRELLIS.2-4B (이미지→3D) | ~8GB+ | ❌ | **MIT**(코드·모델, 2026-12-03 원문) | **공식 24GB+ 필요·Linux만 테스트 → 현 8GB/Windows 불가** |
+| **M-C** | Hunyuan3D-2.1 (보조) | shape 3.0B + paint 1.3B | ❌ | **Tencent Hunyuan 3D 2.0 Community License — 대한민국 Territory 제외** | shape 6GB / shape+texture 16GB |
+| **M-C** | UniRig (자동 리깅 후보) | — | ❌ | **MIT** | 생성 8GB+ (경계, 미실측) |
 | **M-C** | CC0 에셋팩 (Poly Haven·Quaternius) | ~2–5GB | ❌ | CC0 | — |
 | **T0** | Depth Anything V2 **base** | ~0.4GB | ❌ | **Apache-2.0** | ~2GB |
 
-> **설치 금지 조건**: 라이선스 확인(Q9) 전에는 Animagine XL 4.0 · TRELLIS.2 · Hunyuan3D 설치하지 않는다(NFR-07 상업 이용).
+> **설치 금지 조건**: 라이선스 확인(Q9) 전에는 Animagine XL 4.0 · TRELLIS.2 · Hunyuan3D 설치하지 않는다(NFR-07 상업 이용). **2026-12-03 공식 원문 확인:** TRELLIS.2는 MIT이나 VRAM 24GB+·Linux 테스트로 현 환경 불가, Hunyuan3D는 라이선스상 대한민국이 Territory에서 제외되어 별도 Tencent 허락 없이 사용 불가. 자세한 후보표는 [M-C 제작 방식](specs/MC_3D_ANIMATION_PIPELINE.md) §8.
 > **Depth Anything V2 large 금지** — CC-BY-NC(비상업). **base**만 사용.
 > **Mixamo 미채택** — Adobe 서버 업로드 필요(NFR-06 오프라인·NFR-08 프라이버시 위반). 리깅은 Rigify.
 > **디스크**: 현재 여유 293.5GB → 전부 설치 시 약 **25GB** 추가. 문제 없음.
