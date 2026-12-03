@@ -31,7 +31,7 @@
 **담당 A1와 A2/A3/A4 개별, A5 QA.**
 - H-021 adaptive previs/contract + 모드별 `capabilities`(M-A/M-B/M-C/T0), model/asset/license/VRAM 지원상태.
 - M-A 3~5초 고품질 샘플 우선: P1 Wan baseline vs P2 LTX, prompt/first image/guide 채널 A/B 실험. Blender static→시간축 coarse는 필요 시 검증.
-- M-B 2D: 애니 키프레임/캐릭터 layer segmentation/rig/cutout 3~5초 **독립 최소 실험**, 12GB VRAM·인물/레이어 일관성.
+- M-B 2D: 먼저 컷아웃/rig 3~5초로 단순 움직임 기술 테스트. **이것은 최종 목표가 아님**. 이어 동일 캐릭터/장면의 프레임별 작화·생성형 2D·혼합 방식 중 최소 1개를 액션·표정·레퍼런스 보존 테스트에서 비교, 결과에 따라 샷별 기법 라우팅. [2D 적응형 기법](../specs/ADAPTIVE_2D_ANIMATION_A3_A4.md) / [실험](../experiments/2D_ANIMATION_VALIDATION.md).
 - M-C 3D: Blender 정적인 P1 layout을 완성 애니로 오인 금지. 3~5초 시간축 rig/asset/lighting/움직임 렌더, 시작은 이미 준비된 사용 가능한 테스트 에셋.
 - T0: depth/parallax 정적 이미지 컷 3~5초, 왜곡·정면/경계.
 - 모드 3개가 렌더할 줄 안다고 말하기 전에 **각 모드 E2E + 24fps 육안 기준**. early prototype에서 비디오엔진 전체 통합 강제 금지.
