@@ -41,6 +41,22 @@
 
 **GPU 없는 mock 기획/승인 구현과 실제 GPU/웹 UI 구현을 분리.** H-024~031 세부는 [P2_ROADMAP](P2_ROADMAP.md)와 [VIBE_VIDEO_WORKFLOW](design/VIBE_VIDEO_WORKFLOW.md) 참조.
 
+### 2026-12-03 감독형 제품/세 영상 모드 공동 작업 규칙
+
+**필수 문서:** [제품 정체성](product/PRODUCT_NORTH_STAR.md) · [원 기획 보존](product/ORIGINAL_SCOPE_TRACEABILITY.md) · [감독 대화](specs/DIRECTOR_DIALOGUE_A0_A1.md) · [실사·2D·3D](specs/MULTIMODE_CREATION_STRATEGY.md) · [통합 구조](architecture/CREATION_EXPERIENCE_SYSTEM.md) · [개발 순서](operations/BUILD_SEQUENCE_2026-12-03.md).
+
+- **A0(Product/Director):** 브랜드·간단/짧은 말도 의미 있는 기획으로 만드는 경험, 필수 질문과 전문 감독 추천의 판단, M-A/M-B/M-C/T0 제품 범위·품질 Gate 소유.
+- **A1(Contracts/Router):** `input+intent+scene+variant+approved shot+asset+mode/style+version` 안정 계약과 cache DAG. **P1 scene_id 정수 호환 유지**, 모드/화풍 혼동 금지.
+- **A2(Blender):** M-A 적응형 프리비즈(**가이드**)와 M-C 최종 3D 애니(**렌더**) 별도 인터페이스·테스트/DoD. 서로 다른 기능 성공으로 대체 금지.
+- **A3(Assets/2D):** 실사 인물 참조·2D 에셋/레이어/애니 키프레임, M-B 컷아웃 파일럿 설계/검증 담당. 전용 2D renderer가 없으면 blocked.
+- **A4(Video):** Wan/LTX 실사 모델 및 향후 adapter, 예전 vs 최신 픽셀 안정성 실측. 2D/3D 출력을 모두 LTX로 강제하지 않는다.
+- **A5(QA):** 질문/추천·감독 선택/승인, 영상 흔들림·인물/스타일, M-B 선·색, M-C rig/geometry, 음성/마스크·원본 보존, 실제 사람 육안 판정.
+- **A6(UX):** 비전공자 입장에서 입력(말/글/이미지)→감독 제안·질문→1~3안 콘티→승인→실사/애니 제작 상태→부분 수정. API/웹 완성보다 mock으로 경험 검증 우선.
+
+**개발 순서:** A5 H-032 품질 기준선 복원과 A1/A0 H-024/033 질문·계약 mock 병렬 → H-034 renderer contract → M-A 3~5초 개선·M-B(2D)/M-C(3D) 별도 MVP → 공통 키샷/오디오/편집 통합. 모델 GPU 추론은 12GB에서 직렬 실행.
+
+**작업 인계 기준:** 매 PR마다 *초기 기능 보존표*의 모드/음성/장르/화풍/자산/승인·수정/품질·라이선스 회귀 여부 보고. 완료 아닌 모드·기능에 false PASS 금지. A1 계약 변경은 단일 소유, 사용자 고비용 렌더 및 외부 전송은 사용자 승인 범위만 수행.
+
 ## 2. 에이전트 호출용 작업 티켓 템플릿
 ```text
 [Ticket] H-### / 역할 / 상태: ready|blocked
