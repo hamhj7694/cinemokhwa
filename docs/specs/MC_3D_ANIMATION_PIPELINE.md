@@ -190,21 +190,21 @@
 
 ## 8. 최신 기술 후보 조사 (2026-12-03 공식 자료 기준)
 
-> 아래는 **문서 조회 결과**다. 로컬 설치·실행·품질 측정은 하지 않았다. 라이선스는 원문을 다시 확인해야 하며, 이 표만으로 상업 이용을 승인하지 않는다.
+> 아래는 **문서 조회 + 1차 로컬 실행 결과**다. Rain v4 + Blender 5.2.5로 108f EEVEE 렌더까지만 확인했고, 품질·전략 비교(MCV-10)는 하지 않았다. 라이선스는 원문을 다시 확인해야 하며, 이 표만으로 상업 이용을 승인하지 않는다.
 
 | 영역 | 후보 | 공식 자료에서 확인한 사실 | 라이선스 | RTX 3070 8GB·Windows 현실성 | 상태 |
 |---|---|---|---|---|---|
 | 3D 에셋 생성 | **TRELLIS.2-4B** | 이미지→3D, PBR, 4B. 공식 README: **NVIDIA 24GB 이상**, **Linux만 테스트**, A100/H100 검증. 512³ 약 3초는 H100 기준 | MIT(코드·모델). nvdiffrast/nvdiffrec는 별도 | **불가/위험**: VRAM·OS 모두 미충족 | `verified_doc` / `blocked_local` |
 | 3D 에셋 생성 | **Hunyuan3D-2.1** | shape 6GB, shape+texture 총 16GB. Windows/macOS/Linux 지원 | Tencent Hunyuan 3D 2.0 Community License. **대한민국은 Territory에서 명시 제외** | VRAM도 16GB 필요, 라이선스도 국내 기본 불가 | `verified_doc` / `blocked_license` |
 | 자동 리깅 | **UniRig** | 스켈레톤+스키닝, obj/fbx/glb/vrm, Blender addon 제공. 생성 **8GB VRAM 이상** | MIT | 8GB 경계. 실측 전 도입 금지 | `verified_doc` / `trial_candidate` |
-| 리깅/애니메이션 도구 | **Blender + Rigify** | Blender 내장 리깅, 공식 매뉴얼 존재. Python API로 씬/키프레임/렌더 자동화 | Blender 도구 GPL-2.0+; 생성 에셋은 별도 | 설치 가능. 8GB에서 씬 복잡도에 따라 제한 | `available_tool` / `not_run` |
+| 리깅/애니메이션 도구 | **Blender + Rigify** | Blender 내장 리깅, 공식 매뉴얼 존재. Python API로 씬/키프레임/렌더 자동화 | Blender 도구 GPL-2.0+; 생성 에셋은 별도 | 설치 가능. 8GB에서 씬 복잡도에 따라 제한 | `available_tool` / **실행 확인**(5.2.5 LTS, EEVEE 720p) |
 | AI 모션 | **Motion Diffusion Model** | 텍스트→인간 모션 연구 코드. 공식 repo 공개 | 코드 MIT. **모델 가중치·데이터셋 약관 별도 확인 필요** | 연구용, 제품 파이프라인 통합·품질 미검증 | `research_candidate` / `not_run` |
 | 교환 포맷 | **glTF / FBX / Alembic / USD** | Blender import/export 지원. 리그·애니메이션·카메라 전달에 사용 | 포맷별 구현·플러그인 라이선스 확인 | 파일럿 파이프라인의 기본 교환 계층 | `standard_candidate` |
-| 에셋 | **CC0 팩(Poly Haven·Quaternius 등)** | CC0 표기 에셋 존재 | 개별 에셋별 원문 확인 필요 | 용량·품질·리깅 여부 별도 | `candidate` / `not_downloaded` |
+| 에셋 | **CC0/CC-BY 캐릭터 팩** | Rain v4(Blender Studio, CC-BY 4.0) `.blend` 실측: 본 2,166·IK/FK·얼굴 리그. Quaternius/Kenney CC0는 비교 후보 | Rain v4 CC-BY 4.0(표기 필요), CC0 팩은 개별 원문 확인 | 8GB에서 720p EEVEE 렌더 확인(0.74s/frame) | `used_in_pilot` / Rain v4 |
 
 ### 8.1 조사 결론
 
-1. **현재 환경에서 바로 가능한 것은 “이미 리깅된 캐릭터 + Blender/Rigify + 수동/라이브러리 모션” 조합이다.** 다만 실제 에셋·Blender 설치가 없어 `not_run`이다.
+1. **현재 환경에서 바로 가능한 것은 “이미 리깅된 캐릭터 + Blender + 수동/혼합 모션” 조합이다.** Rain v4 + Blender 5.2.5 LTS로 108f 최종 렌더를 1회 완주해 기술 경로를 확인했다(`done_technical`, 육안 판정 전).
 2. **TRELLIS.2는 24GB 요구로 현 GPU에서 기본 경로가 될 수 없다.** “최신이므로 채택” 금지.
 3. **Hunyuan3D는 라이선스상 대한민국 사용이 명시 제외되어 기본 후보에서 제외한다.** 별도 Tencent 허락 없이는 설치·사용하지 않는다.
 4. **UniRig는 8GB로 후보이나, 스키닝 품질·의상 관통·리타기팅 호환을 실측해야 한다.**
@@ -221,7 +221,7 @@ H-036은 “3~5초 최소 독립 파일럿”이며, 아래 M-C-01~05는 그 상
 - **산출:** 이 문서, 검증 설계, 후보 비교표, 설치/에셋 승인 요청서.
 - **완료 기준:** 오너가 파일럿 범위(Blender 버전, 캐릭터 1종, 모션 소스, 렌더 엔진)를 승인.
 - **비목표:** 실제 애니메이션 품질 주장, 모델 자동 도입.
-- **현재 상태:** 문서 조사 완료, 설치·실행 `not_run`, 오너 승인 대기.
+- **현재 상태:** 문서 조사 완료. 파일럿 자산(Rain v4)·도구(Blender 5.2.5 포터블)·렌더 엔진(EEVEE)은 실행으로 확인. 육안 품질 판정은 M-C-02/12에서 대기.
 
 ### M-C-02. 최소 리그 애니메이션 파일럿
 
@@ -266,7 +266,7 @@ H-036은 “3~5초 최소 독립 파일럿”이며, 아래 M-C-01~05는 그 상
 | D5 | 표정/립싱크 시점 | (a) M-C-03에 표정 포함 (b) 별도 단계 | **(a) 최소 표정만** | 소품 상호작용 샷에서 감정 전달 확인 |
 | D6 | 클라우드/외부 GPU | (a) 로컬만 (b) 승인 시 외부 | **(a) 로컬 우선** | 데이터·비용·재현성. 외부는 별도 승인 |
 
-> 위 결정은 이 문서에서 확정하지 않는다. 오너 승인 후 `OWNER_DECISION_GATES` 형식으로 기록한다.
+> 위 결정은 이 문서에서 임의 확정하지 않는다. 2026-12-03 오너 승인 범위: **D1(a) 이미 리깅된 자산**, **D2(d) 혼합 모션**, **D3(a) Blender+Rigify(파일럿은 Blender만)**. 파일럿 자산은 Rain v4(CC-BY 4.0)로 실행했고, 나머지 D4~D6은 미확정이다.
 
 ## 11. 리스크와 완화
 
@@ -287,13 +287,14 @@ H-036은 “3~5초 최소 독립 파일럿”이며, 아래 M-C-01~05는 그 상
 |---|---|
 | M-C 상세 기획 | 이 문서로 작성 |
 | M-C 검증 설계 | [MC_3D_ANIMATION_VALIDATION](../experiments/MC_3D_ANIMATION_VALIDATION.md)로 작성 |
-| Blender 설치 | ❌ 없음 |
-| 리깅된 3D 캐릭터 | ❌ 없음 |
-| 모션 데이터/라이브러리 | ❌ 없음 |
-| M-C 렌더 실행 | ❌ `not_run` |
+| Blender | ✅ 5.2.5 LTS 포터블(설치 없음), SHA256 검증 |
+| 리깅된 3D 캐릭터 | ✅ Rain v4, CC-BY 4.0, `.blend` 해시 기록 |
+| 모션 | ✅ 코드 키프레임 108f — 재사용 클립/AI 모션 아님 |
+| M-C 렌더 실행 | 🟡 MCV-02 기술 검증 완료(108f MP4, 24fps, 720p, EEVEE) — 육안 `not_run` |
+| 소품·표정·리타기팅 | ❌ M-C-03/04 범위, 미실행 |
 | AI 모션/자동 리깅 실행 | ❌ `not_run` |
 | 사용자 육안 승인 | ❌ 없음 |
-| H-036 파일럿 | ⏸ 미착수 |
+| H-036 파일럿 | 🟡 `done_technical` / `needs_review` |
 
 ## 13. 참고 자료 (2026-12-03 조회)
 

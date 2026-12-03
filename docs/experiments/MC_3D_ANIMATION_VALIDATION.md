@@ -1,9 +1,9 @@
 # M-C 3D 애니메이션 검증·실험 설계
 
-> 2026-12-03 / **테스트 설계 문서. 실행하지 않았다.**
+> 2026-12-03 / **테스트 설계 + 1차 파일럿 실행 기록.**
 > 대상: [M-C 상세 기술 기획](../specs/MC_3D_ANIMATION_PIPELINE.md) · [H-036](../P2_ROADMAP.md) · [공통 테스트 계층](../P2_TEST_PLAN.md) · [수용 검증](VIBE_DIRECTOR_ACCEPTANCE.md).
 >
-> 상태: `not_run`. Blender, 리깅된 3D 캐릭터, 모션 데이터, GPU 실행 환경이 없어 현재 로컬 검증은 `blocked`다. 이 문서의 수치 기준은 **초기 가설**이며, 파일럿 전에 오너와 사전 등록한다.
+> 상태: **부분 실행.** MCV-02/MCV-04의 기술 검증은 `done_technical`(108f MP4 렌더 완료). **MCV-12 육안 수용은 아직 `not_run`** — 실제 영상을 사람이 보고 판정해야 한다. MCV-03/05~11은 `not_run`이다. 이 문서의 수치 기준은 **초기 가설**이며, 파일럿 후 보정한다.
 
 ## 1. 검증 원칙
 
@@ -18,15 +18,15 @@
 
 | 항목 | 요구 | 현재 |
 |---|---|---|
-| Blender | 4.x LTS 계열, 정확한 버전 고정 | ❌ 미설치 |
-| 렌더 엔진 | EEVEE(반복) + 선택적 Cycles(최종) | ❌ |
-| 캐릭터 | 이미 리깅된 휴머노이드 1종, 권리 확인 | ❌ |
-| 리그 | 본 매핑·IK/FK·가중치·변형 테스트 가능 | ❌ |
-| 모션 | 재사용 클립 또는 수동 키프레임 최소 1세트 | ❌ |
-| 소품 | 컵 등 접촉 가능한 간단 소품 1종 | ❌ |
-| 공간 | 평평한 바닥/간단 배경, 조명 프리셋 | ❌ |
-| GPU | RTX 3070 8GB (현 환경) | ✅ 하드웨어 존재, 실행 검증 없음 |
-| 산출물 경로 | `work/<run_id>/mc/...` (Git 제외) | — |
+| Blender | 4.x LTS 계열, 정확한 버전 고정 | ✅ 5.2.5 LTS **포터블 ZIP**(설치 없음), SHA256 검증 |
+| 렌더 엔진 | EEVEE(반복) + 선택적 Cycles(최종) | ✅ EEVEE 48 samples 실측. Cycles 미실행 |
+| 캐릭터 | 이미 리깅된 휴머노이드 1종, 권리 확인 | ✅ Rain v4 (CC-BY 4.0), `.blend` 해시 기록 |
+| 리그 | 본 매핑·IK/FK·가중치·변형 테스트 가능 | ✅ 본 2,166(DEF 392), IK 컨트롤 실측 |
+| 모션 | 재사용 클립 또는 수동 키프레임 최소 1세트 | ✅ 코드 키프레임 108f(`tools/mc3d/motion.py`). 재사용 클립은 없음 |
+| 소품 | 컵 등 접촉 가능한 간단 소품 1종 | ❌ 이번 패스 미포함 |
+| 공간 | 평평한 바닥/간단 배경, 조명 프리셋 | ✅ 바닥+백드롭+4점 조명 |
+| GPU | RTX 3070 8GB (현 환경) | ✅ 720p EEVEE 렌더 완료 |
+| 산출물 경로 | `work/<run_id>/mc/...` (Git 제외) | `work/mc3d/pilot/` |
 
 > 캐릭터·모션·소품은 **사용 권한이 확인된 것만** 사용한다. 출처·라이선스·해시를 `asset_registry`에 기록한다.
 
@@ -210,6 +210,45 @@ verdict: not_run | blocked | done_technical | needs_review | accepted_visual | f
 next_action:
 ```
 
+### 8.1 실행 기록 — MCV-02 / MCV-04 (2026-12-03)
+
+```text
+experiment_id: MCV-02-pilot-rain-v4
+date (Asia/Seoul): 2026-12-03
+ticket: H-036 / M-C-02
+goal: 걷기→정지→회전→손 흔들기 4.5초 1샷을 최종 3D(EEVEE)로 렌더
+assets (id, hash, license, provenance):
+  - Rain v4 .blend, sha256 b146bdfe…32784d, 67,313,509 B, CC-BY 4.0, Blender Studio
+  - Blender 5.2.5 LTS Windows x64 ZIP, sha256 1fad54a6…b6bb29a, GPL-2.0-or-later
+  - 전체 목록: tools/mc3d/ASSETS.md
+blender_version / addons / render_engine: 5.2.5 LTS / 애드온 없음 / BLENDER_EEVEE
+character_rig_profile: RIG-rain, 본 2,166(DEF 392), 메시 20, IK-Foot/Hand·FK-Head, 키 1.68m
+motion_source (type, ref, license): 절차적 키프레임(tools/mc3d/motion.py). 재사용 클립/AI 모션 아님
+prompt / director_interpretation: 없음(고정 샷 스펙)
+scene / camera / lighting: 바닥+백드롭, area 4점(키/필/림/탑), 40mm, 108f 동안 슬로우 돌리인
+duration_sec / fps / resolution / frame_range: 4.5s / 24 / 1280x720 / 1–108
+settings (samples, color management, seed): EEVEE 48 samples, AgX Medium High Contrast, exposure +0.15
+run_dir: work/mc3d/pilot (Git 제외)
+outputs (mp4, frames, manifest, logs): mc3d_pilot_walk_stop_wave.mp4 (576,151 B),
+  stills/frame_008,034,068,094.png, contact_sheet.png, build_report.json, render_check.json
+auto_checks (frame_integrity, fps, contact, root):
+  - mp4: 24.0fps / 108f / 1280x720 / 중복 프레임 0
+  - 실루엣(별도 matte 패스): 108/108 단일 연결 성분, 화면 가장자리 접촉 0
+  - IK 잔차: 발 2.0mm, 손 2.0mm (반복 보정 후)
+  - 모션 스펙(오프라인): 접지 중 발 미끄러짐 0.000mm, 루트 이동 1.787m, 회전 73.3°→0°
+  - 밝기: luma 55.4–56.6, p99 213.9 (하이라이트 클리핑 없음)
+wall_clock / peak_vram / failures:
+  - 전체 122.4s (영상 79.8s = 0.74s/frame, 스틸 4장 9.7s). peak VRAM 미계측
+  - 실패/수정 1: Blender 5.x는 image_settings.media_type=VIDEO를 먼저 설정해야 FFMPEG 사용 가능
+  - 실패/수정 2: 정지 후 최종 스탠스로 발을 블렌딩하면 접지가 미끄러짐(유사 접지점 17개)
+    → 멈춘 발 위치를 고정(FOOT_L_STOP/R_STOP)해 해결
+human_review (who, when, verdict, notes): **미실시** — MCV-12 별도
+defects: 소품·표정·리타기팅 없음, 회전 시 오른발 피벗 트위스트 육안 미검증,
+  Cycles 최종 품질 미실행, 단일 클립
+verdict: done_technical
+next_action: 사용자 24fps 육안 검수(MCV-12) → MCV-03 리타기팅, MCV-05 소품
+```
+
 ## 9. H-036 및 상위 티켓 연결
 
 | 연결 | 내용 |
@@ -221,18 +260,28 @@ next_action:
 | **H-034** | M-C capability/route 계약과 `blocked/unsupported` 반환 확인 |
 | **VIBE_DIRECTOR_ACCEPTANCE** | VM-C(3D 최소 샷), VD-02/03/12(모드 선택·제약)와 연결 |
 
-## 10. 현재 차단 사유와 다음 행동
+## 10. 현재 상태와 다음 행동
 
-| 차단 | 영향 | 해제 조건 |
+| 항목 | 상태 | 다음 |
 |---|---|---|
-| Blender 미설치 | 모든 실행 불가 | 오너 승인 후 설치 |
-| 리깅된 캐릭터 없음 | MCV-01부터 불가 | 권리 확인 자산 확보/제작 |
-| 모션 데이터 없음 | MCV-02 불가 | 라이브러리/수동 클립 준비 |
-| 3D 에셋·소품 없음 | MCV-05 불가 | CC0/자체 소품 준비 |
-| 8GB VRAM | 고해상도·복잡 씬 위험 | 씬 경량화/프리뷰 설정 |
-| 오너 승인 | 설치·개발 착수 불가 | `OWNER_DECISION_GATES` 승인 |
+| MCV-01 리그 무결성 | 부분 — 본/메시/IK 구조 실측 완료, 변형 테스트 세트는 미실시 | 90° 팔·스쿼트·목 회전 변형 프레임 |
+| MCV-02 최소 파일럿 | **done_technical** — 108f MP4 렌더·기술 검사 통과 | 사용자 육안(MCV-12) |
+| MCV-03 리타기팅 | `not_run` | 다른 리그/클립 1개 |
+| MCV-04 접지·root | 부분 — 코드 스펙 0.000mm·루트 1.787m, 영상 실루엣 접지 안정 | 육안 리듬 판정 |
+| MCV-05~07 소품·무게·표정 | `not_run` | 컵 소품·표정 1개 |
+| MCV-08/09 자연어 수정 | `not_run` | M-C-04 |
+| MCV-10/11 전략 비교·재현성 | `not_run` | 모션 소스 4종, 2회 렌더 |
+| MCV-12 육안 수용 | `not_run` | 24fps MP4 처음부터 끝까지 시청 |
 
-**다음 행동:** 오너가 D1~D6(캐릭터·모션·도구·렌더·표정·클라우드)을 결정하면, M-C-01 산출물을 확정하고 MCV-01부터 실행한다. 그 전에는 이 문서를 “검증 완료”로 표기하지 않는다.
+| 남은 차단 | 영향 | 해제 조건 |
+|---|---|---|
+| 육안 판정 | `accepted_visual` 불가 | 사용자가 MP4 시청 후 verdict |
+| 소품·표정 자산 | MCV-05/07 불가 | CC0/자체 컵, 표정 키 |
+| 리타기팅 대상 리그 | MCV-03 불가 | 두 번째 리그/클립 |
+| peak VRAM | 성능 지표 `null` | nvidia-smi 또는 Blender 통계 |
+| Cycles 최종 품질 | 최종 품질 비교 불가 | Cycles 1샷 렌더 |
+
+**다음 행동:** ① 사용자가 `work/mc3d/pilot/mc3d_pilot_walk_stop_wave.mp4`를 24fps로 시청해 MCV-12 verdict를 기록한다. ② 통과 시 MCV-03(리타기팅)과 MCV-05(컵)로 진행한다. ③ 보류 시 결함(발 미끄러짐/팔 꺾임/카메라/조명)을 분류해 해당 단계만 재실행한다. 이 문서는 육안 verdict 전까지 “검증 완료”가 아니다.
 
 ## 11. 비목표
 
