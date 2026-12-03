@@ -1,5 +1,8 @@
 # PRD — 씨네목화 (cinemokhwa)
 
+> **2026-12-03 현재 제품 포지셔닝/요구 보존 안내:** 이 문서의 초기 '녹음만 시작/음성 우선', '14B+ 금지', '3턴 이내', '무제한·고품질', '30초 2D/3D 상업 품질'은 작성 당시 목표·규칙·추정이므로 지금 구현된 사실로 취급하지 않는다. 사용자 확인한 현재 제품 가치와 보존 범위는 **[제품 정체성](product/PRODUCT_NORTH_STAR.md) + [D59 실사·2D·3D/T0·음성·기타 FR 보존표](product/ORIGINAL_SCOPE_TRACEABILITY.md) + [ADR-003](adr/ADR-003-voice-vibe-multimode.md)** 를 따른다. **기존 FR-01~25와 원문은 보존**한다.
+
+
 > **현행 P2 기준 안내 (2026-11-26):** 이 파일은 초기 제품 비전과 FR-01~25를 보존하는 **레거시 전제품 요구사항**이다. 새로운 3D/실사 하이브리드의 현재 단계별 범위·게이트는 [P2_REQUIREMENTS.md](P2_REQUIREMENTS.md), 문서 우선순위는 [DOCS_INDEX.md](DOCS_INDEX.md)를 참조. 아래 승인 대기/최신 여부 표시는 작성 당시 기록이다.
 
 > **제품 요구사항 정의서 (Product Requirements Document)**

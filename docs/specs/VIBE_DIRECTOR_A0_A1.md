@@ -1,5 +1,8 @@
 # A0/A1 — Vibe Director (자연어 영상연출 해석) 구현 명세 v0.1
 
+> **2026-12-03 강화된 감독 대화 규칙:** 이 파일의 구조화 JSON·기본 역할은 유지. **짧거나 감성적인 사용자 요청에서 AI가 적극적으로 핵심을 질문하고 전문가 추천을 제시하는 규칙·사례·상태머신·수용 기준**은 [DIRECTOR_DIALOGUE_A0_A1](DIRECTOR_DIALOGUE_A0_A1.md)가 최신 보완 정본이다. 초기 PRD '3턴'은 최대 질문 수로 사용하지 않는다. 실사/2D/3D 선택도 Director가 설명·추천하되 사용자 승인 우선.
+
+
 > 2026-12-03 / 구현 전. 관련 [VIBE_VIDEO_WORKFLOW](../design/VIBE_VIDEO_WORKFLOW.md).
 
 ## 역할

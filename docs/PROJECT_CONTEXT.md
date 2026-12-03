@@ -1,6 +1,13 @@
 # PROJECT CONTEXT — 씨네목화 (2026-11-26)
 
 ## 제품의 장기 비전
+## 2026-12-03 통합 제품 정체성 확정 (기획, 구현 전)
+
+**씨네목화의 핵심은 '비전공자도 느낌을 말하면 AI 감독이 질문·추천·콘티·품질·수정까지 협력하는 바이브영상'**. '목화'는 목소리+영화이며, 음성 녹음 기능도 초기 약속대로 유지하지만 텍스트·이미지 입력을 배제하지 않는다. **M-A 실사, M-B 2D, M-C 3D, T0 보조컷 모두 제품 범위**, 단 현재 P1 코드 구현은 M-A 중심이고 M-B/M-C E2E 미구현. Blender 실사 프리비즈≠M-C 최종 3D 렌더.
+
+정본: [PRODUCT_NORTH_STAR](product/PRODUCT_NORTH_STAR.md) · [기능 보존표](product/ORIGINAL_SCOPE_TRACEABILITY.md) · [AI 감독 질문](specs/DIRECTOR_DIALOGUE_A0_A1.md) · [모드별 기술](specs/MULTIMODE_CREATION_STRATEGY.md) · [개발순서](operations/BUILD_SEQUENCE_2026-12-03.md).
+
+
 **씨네목화(cinemokhwa)**, “목소리로 짓는 영화”. 기획자가 텍스트·녹음·참조 이미지에서 시작해 로컬 PC에서 인물/소품/공간의 일관성을 유지하는 영화형 영상을 반복 제작·수정하는 도구. 외부 유료 생성 API에 종속되지 않는 **로컬 우선**. 제품 이름=씨네목화, CLI=`mokhwa`, 편집 화면=목화 스튜디오. 음성 우선·장르 확장·UI·립싱크는 **장기 제품 범위**이며 지금 완성되지 않았다.
 
 ## 프로젝트 오너가 합의한 기술 방향

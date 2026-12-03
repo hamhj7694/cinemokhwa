@@ -74,6 +74,32 @@ Input (plain language | refs images/video | first/last frame | assets)
 
 정본: [VIBE_VIDEO_WORKFLOW](design/VIBE_VIDEO_WORKFLOW.md) · [VIBE_DIRECTOR_A0_A1](specs/VIBE_DIRECTOR_A0_A1.md) · [STORYBOARD_VARIANTS_A1_A6](specs/STORYBOARD_VARIANTS_A1_A6.md) · [NONDESTRUCTIVE_EDIT](specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md).
 
+## 2026-12-03 제품/AI 감독/렌더러 구분 — 3모드 상위 계층
+
+```text
+VOICE / TEXT / IMAGE / VIDEO / ASSET
+  → Director (핵심 질문·전문 연출/시나리오·모드 추천)
+  → intent_brief + 1..3 storyboard variants/scene + visual style lock
+  → user review/approval + asset registry + key visual/key shot approval
+  → common render router (capability check)
+       ├─ M-A live action: photo/keyframe → Wan(P1)/LTX(P2) → QA
+       ├─ M-B 2D animation: character/2D layer → cutout/animation → QA
+       ├─ M-C 3D animation: 3D asset/rig → Blender final rendering → QA
+       └─ T0 auxiliary: still/depth → 2.5D camera → QA
+  → common timeline + voice/subtitles/BGM/lipsync (gated)
+  → temporal/ROI edit + version/rollback → approval/export
+```
+
+- **미구현 모드도 기술 경로와 공용 파일 계약을 명시적으로 보존**. M-A Blender coarse 프리비즈와 M-C 완성 3D 모델/애니메이션은 다른 renderer 책임.
+- 오디오 input은 전사·출처를 저장하고 Director 공통 intent로 전달. 브랜드 '목소리'는 창작 의도와 실제 음성 입력 두 뜻을 갖기 때문에 **텍스트 입력을 막지 않는다**.
+- 모든 모드는 `scene_id`(정수)/`variant_id`/`shot_id`/`entity_id`/`asset_id`/승인/스타일/렌더 버전 공통 관리, 출력 `clip+manifest+evaluation+quality_verdict`로 통일.
+- **실사·2D·3D 구분은 결과 화풍뿐 아니라 실제 픽셀 생성 방식의 차이**; 컷아웃 2D와 직접 3D 렌더는 LTX 영상에 필터만 입히는 작업이 아님.
+- 감독의 결과는 기술 노드가 아니라 **연출 의도·필수 제약·우선순위**. 사용자/모드·에셋·VRAM에 맞춰 adapter가 전환. 미지원 채널은 false success가 아닌 명시 `blocked`.
+- 기존 H3 P2 LTX 3~5초 검증은 M-A 연구 게이트일 뿐 전체 3모드 앱 완성 게이트가 아니다.
+- 지금은 모드별 실제 codec/fps/모델/라이선스가 확인되지 않았으므로 능력 `capabilities`는 **초안**, 실제 모델 선택은 사전 측정·사용권 검증 후.
+
+상세 설계: [제품 정체성](product/PRODUCT_NORTH_STAR.md), [통합 흐름](architecture/CREATION_EXPERIENCE_SYSTEM.md), [모드별 설계](specs/MULTIMODE_CREATION_STRATEGY.md), [감독 대화](specs/DIRECTOR_DIALOGUE_A0_A1.md).
+
 ## 구현/계획 대조
 
 | 경계 | 기존 코드/근거 | P2 신규 작업 |
