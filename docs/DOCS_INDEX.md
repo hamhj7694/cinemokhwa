@@ -71,6 +71,17 @@
 - [M-B 2D 품질·기법 비교 실험](experiments/2D_ANIMATION_VALIDATION.md): 단순/복잡 동작·사용자 참조 이미지/스타일 fidelity, 시간적 안정·모델 비용 검증.
 - 기존 M-B 최초 컷아웃 기술 범위는 **역사 기록**, 이 문서가 그 목표를 폐기하지는 않는다.
 
+## 2026-12-03 기술 고도화·오너 승인·에이전트 작업 기준
+
+| 구분 | 문서 | 역할 |
+|---|---|---|
+| **기술 조사·검증** | [`operations/TECH_RADAR_AND_EVALUATION.md`](operations/TECH_RADAR_AND_EVALUATION.md) | 기능별 공식 최신 자료·후보 비교·실측/승인 판단·기술 레이더 |
+| **사용자 결정권** | [`operations/OWNER_DECISION_GATES.md`](operations/OWNER_DECISION_GATES.md) | 무엇을 자율 개발하고 무엇을 반드시 사용자에게 승인받아야 하는지 |
+| **OpenCode/Codex 중립** | [`operations/AGENT_EXECUTION_PLAYBOOK.md`](operations/AGENT_EXECUTION_PLAYBOOK.md) | 기존 OpenCode 상태 보존, 티켓→브랜치→작은 실험→PR, 에이전트 인계 |
+| **운영 ADR** | [`adr/ADR-004-evidence-driven-technology-and-approvals.md`](adr/ADR-004-evidence-driven-technology-and-approvals.md) | 최신 기술 적극 조사·검증하되 도입/큰 변경은 오너 결정 |
+
+**읽기 순서:** `AGENTS.md` → 제품 북극성/기획 유실 방지 → **오너 승인 게이트/기술 조사·에이전트 실행 지침** → 해당 담당 기술/계약/티켓·실제 코드 및 테스트. **기술은 쉽게 교체해도 사용자 의도·브랜드·원래 모드 범위는 임의 변경 불가**.
+
 ## 출처 간 충돌 시 처리
 1. 실행 여부는 **현재 코드와 재현 가능한 결과**가 우선한다.
 2. 앞으로 만들 기능·범위는 **P2_REQUIREMENTS → P2_ARCHITECTURE → P2_CONTRACTS → P2_ROADMAP** 순서로 결정한다. 계약 변경은 이를 함께 반영.
