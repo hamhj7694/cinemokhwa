@@ -65,6 +65,12 @@
 
 기존 `PRD.md` FR-03/04/15/17/21/23는 장기 비전의 원문 보존. 새로운 P2 기획을 위한 해석·실험 및 제약은 위 문서와 `P2_CONTRACTS.md`, `P2_ROADMAP.md`를 따른다. **구현 전 계획**으로 표시한다.
 
+## 2026-12-03 M-B 적응형 2D 제작 정본
+
+- [M-B 적응형 2D 기술 선택](specs/ADAPTIVE_2D_ANIMATION_A3_A4.md): **컷아웃은 기술 후보**, 최종 목표는 사용자 입력·레퍼런스·연출에 적합한 전문적 2D 결과물. frame-by-frame / generative 2D / hybrid 기술 비교.
+- [M-B 2D 품질·기법 비교 실험](experiments/2D_ANIMATION_VALIDATION.md): 단순/복잡 동작·사용자 참조 이미지/스타일 fidelity, 시간적 안정·모델 비용 검증.
+- 기존 M-B 최초 컷아웃 기술 범위는 **역사 기록**, 이 문서가 그 목표를 폐기하지는 않는다.
+
 ## 출처 간 충돌 시 처리
 1. 실행 여부는 **현재 코드와 재현 가능한 결과**가 우선한다.
 2. 앞으로 만들 기능·범위는 **P2_REQUIREMENTS → P2_ARCHITECTURE → P2_CONTRACTS → P2_ROADMAP** 순서로 결정한다. 계약 변경은 이를 함께 반영.
