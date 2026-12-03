@@ -46,6 +46,25 @@
 
 상세 [Adaptive Previs](design/ADAPTIVE_PREVIS.md) · [샷별 A/B 실험](experiments/P2_PREVIS_VALIDATION.md).
 
+## 2026-12-03 Vibe Video 입력/변형/편집 계약 초안
+
+> `p2.intent.v1`, `p2.storyboard.v1`, `p2.edit.v1`은 **새 제안 스키마**이며 아직 코드로 확정되지 않았다. H-002에 영향을 주므로 정본 v1 동결 이전에 A1이 계약 fixture·소비자 테스트를 함께 작성해야 한다.
+
+- `request_id`: 원문 프롬프트와 그 근거를 담는 하나의 사용자 요청.
+- `scene_id`: 기존 `script.json`의 정수 `scenes[].id`와 호환되는 **정수 안정 ID**. 새로운 장면은 새 정수 ID로 배정하고 순서 변경으로 재번호를 매기지 않는다. `variant_id`: 같은 scene의 1~3 대안 문자열 ID. `selected_variant_id`는 해당 scene당 0 또는 1개.
+- `shot_id`: **승인돼 실제 제작 대상이 된 샷**(문자열, scene와 1:1 고정 아님). `variant_id`와 동일한 개념으로 사용하지 않는다.
+- `edit_id`: 비파괴 편집 작업, `source_version_id`는 이전 결과 불변 노드, `clip_version_id`는 새 결과.
+- `intent`: `explicit_facts / hard_constraints / soft_preferences / inferred_defaults / open_questions / director_translation` 분리. 추정값을 사용자 확정 요구로 기재 금지.
+- `variant_count_default` 및 scene override는 `1|2|3`. AI는 카메라·감정·구도에 의미 있는 차이를 내되 `hard_constraints` 위반 금지.
+- `approval`은 `draft/variants_ready/selected/approved_for_keyshot/keyshot_approved/production_approved/final_approved/revision_requested` 등으로 **별도 state machine**에서 확정. 기존 `manifest.stages[].status`(pending/running/done...)와 혼용하지 않는다.
+- 부분 편집의 프레임 구간은 `[frame_start, frame_end_exclusive)` (0기반, 24fps). 선택 ROI는 `none/static_mask/tracked_entity/propagated_mask`, 타깃 entity_id와 동영상 mask-track URI 연결.
+- 원본은 append-only, 수정 이력 `parent_version_id`, 필수 보존 범위, user approval, 사용한 asset digest, 편집/생성 모델/seed/hash를 기록.
+- 키프레임·프리비즈·스타일·제품 외형·시간 구간 변경을 각각 downstream stage로만 무효화하는 의존성 테스트 필요. **단순 자막/컷 순서 편집은 전체 비디오 재생성 금지**.
+- 마스크 외부가 실제 생성 모델 내부에서 픽셀 동일하다는 가정 금지. 합성/원본 복구와 편집 전 프레임 수준 비교로 검증. 결과 인코딩 픽셀 변동은 별도 평가.
+- 상품 이미지는 `asset_id + original image digest + usage permission`를 필수로 하고, 정확성 미검증이면 '브랜드 상품 완전 교체' 기능 완료 선언 금지.
+
+JSON fixtures/관계: [Vibe Director](specs/VIBE_DIRECTOR_A0_A1.md), [멀티 연출안](specs/STORYBOARD_VARIANTS_A1_A6.md), [선택적 편집](specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md).
+
 ## 저장 구조 제안
 ```text
 C:/Users/mbc/mokhwa/work/<run_id>/   # run_id must start with p2-

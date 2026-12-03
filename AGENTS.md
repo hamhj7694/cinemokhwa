@@ -28,6 +28,14 @@
 - 샷별 `previs_policy`, `guide_channel`, 수동 선택 이유 및 clean/debug 가이드 분리는 [P2_CONTRACTS](docs/P2_CONTRACTS.md)와 [P2_PREVIS_VALIDATION](docs/experiments/P2_PREVIS_VALIDATION.md)을 따른다.
 - A2/A3/A4/A5 코딩 착수 시 [파트별 기술 명세](docs/specs/PREVIS_A2.md) / [이미지](docs/specs/APPEARANCE_A3.md) / [영상](docs/specs/LTX_GUIDE_A4.md) / [검증](docs/specs/QUALITY_A5.md) 중 **자기 담당 문서**를 읽는다. H-021 정책·H-002 계약을 먼저 확인하고, H-022 실험은 H-011 통합 게이트에서 확인한다. 기획 승인으로 실험 성공을 주장하지 않는다.
 
+## 2026-12-03 Vibe Video 사전 제작/수정 기획 (필수)
+
+- 비전공자 자연어 연출/장면별 1~3 콘티 대안/승인/시간 및 영역 수정은 [VIBE_VIDEO_WORKFLOW](docs/design/VIBE_VIDEO_WORKFLOW.md)를 읽는다. 특히 [VIBE_DIRECTOR](docs/specs/VIBE_DIRECTOR_A0_A1.md), [STORYBOARD_VARIANTS](docs/specs/STORYBOARD_VARIANTS_A1_A6.md), [NONDESTRUCTIVE_EDIT](docs/specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md) 중 해당 기능의 명세 필수.
+- `scene_id`(이야기)·`variant_id`(대안)·`shot_id`(실제 제작)·`edit_id`(변경)를 혼용하지 않는다. **다안 콘티 3개가 곧 3개 비디오 생성이 아니다.**
+- 사용자 원문/명시적 제약/AI 추정은 별도 기록. 모호성은 중요한 부분만 질문하며, 사용자가 명시한 브랜드/인물/행동을 AI가 임의 변경하지 않는다.
+- 비파괴 영상 수정은 원본 보존, 시간 프레임/객체 마스크 범위, 합성·선택 외 영역의 보존, 광고 상품/로고 정확성, 승인·롤백을 포함한다. 기술·품질 미검증 모델을 구현 완료처럼 보고 금지.
+- 기존 P2의 긴 영상 일괄 렌더보다 **키비주얼·핵심 샷 선승인**이 우선. 기획 mock/승인은 GPU 모델 없이도 설계·검증할 수 있다.
+
 ## 작업 시작 규칙
 - 하나의 티켓만 수행한다. 티켓 ID, 담당 모듈, 선행조건, 읽을 파일, 산출물, 검증 명령, 금지 범위를 먼저 선언한다.
 - 신규 구현은 사용자/프로젝트 오너의 승인된 티켓 범위만 진행한다(D39). **문서 정비 승인은 코드 구현 승인과 다르다.**

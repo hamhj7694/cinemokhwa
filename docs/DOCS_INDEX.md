@@ -36,6 +36,19 @@
 
 **우선순위:** 제품 요구/아키텍처/계약 → Adaptive Previs 상세/ADR → 로드맵/테스트/팀 플레이북. 기존 2026-11-21 P1 기술 문서와 UI 프롬프트는 과거 기록으로 계속 보존한다. 신설 문서가 LTX 구현 완료를 뜻하지 않는다.
 
+## 2026-12-03 Vibe Video 사용자 제작 경험 설계
+
+| 상태 | 문서 | 사용 |
+|---|---|---|
+| **현행 사용자 제작 흐름 (계획)** | [`design/VIBE_VIDEO_WORKFLOW.md`](design/VIBE_VIDEO_WORKFLOW.md) | 입력 이해·1~3 연출안·승인·핵심 샷 우선·부분 수정 |
+| **기획 결정** | [`adr/ADR-002-vibe-video-production.md`](adr/ADR-002-vibe-video-production.md) | 바이브영상 및 비파괴 편집 구조 채택·되돌림 조건 |
+| **A0/A1 의도 해석** | [`specs/VIBE_DIRECTOR_A0_A1.md`](specs/VIBE_DIRECTOR_A0_A1.md) | 비전공자 자연어를 연출 명세로 번역 |
+| **A1/A3/A6 멀티 콘티** | [`specs/STORYBOARD_VARIANTS_A1_A6.md`](specs/STORYBOARD_VARIANTS_A1_A6.md) | scene vs variant vs shot, 후보 비용, 선택/승인 |
+| **A1/A3/A4/A5/A6 선택 편집** | [`specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md`](specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md) | time/space/time+space, 제품 정확성 |
+| **검증** | [`experiments/VIBE_VIDEO_VALIDATION.md`](experiments/VIBE_VIDEO_VALIDATION.md) | V1~V11 기능·품질·성능 수용 테스트 |
+
+기존 `PRD.md` FR-03/04/15/17/21/23는 장기 비전의 원문 보존. 새로운 P2 기획을 위한 해석·실험 및 제약은 위 문서와 `P2_CONTRACTS.md`, `P2_ROADMAP.md`를 따른다. **구현 전 계획**으로 표시한다.
+
 ## 출처 간 충돌 시 처리
 1. 실행 여부는 **현재 코드와 재현 가능한 결과**가 우선한다.
 2. 앞으로 만들 기능·범위는 **P2_REQUIREMENTS → P2_ARCHITECTURE → P2_CONTRACTS → P2_ROADMAP** 순서로 결정한다. 계약 변경은 이를 함께 반영.
