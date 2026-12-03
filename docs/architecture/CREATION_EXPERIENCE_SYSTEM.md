@@ -14,7 +14,7 @@ User expression (voice/audio + text + image/video + reference assets)
    ↓ Scene storyboards: 1..3 true variants per scene
    ↔ user review/selection/approval (project → key visual → key shot)
    ↓ Approved production plan + shared asset registry + versioned constraints
-   ↓ Render Router: M-A Live Action | M-B 2D Cutout | M-C 3D Render | optional T0
+   ↓ Render Router: M-A Live Action | M-B 2D Adaptive | M-C 3D Animation (final render) | optional T0
    ↓ mode-specific frame/clip production + per-step evidence + QA
    ↔ user reviews key shot; if approved produce rest
    ↓ Timeline Assembly / TTS, narration, captions, BGM, lipsync (capability-gated)
@@ -70,6 +70,7 @@ project
 - 입력 비디오는 프레임·동작·카메라/스타일의 어떤 역할로 쓰이는지 명시; 현재 영상 이해 VLM 엔진은 실제 P2에 연결되지 않았으므로 계획으로 표시.
 - 음성→전사의 신뢰도가 낮거나 목소리와 지시가 모순되면 사용자 확인; ASR/립싱크 기술은 추후 별도 실험.
 - M-A/M-B/M-C/T0 모두 동일한 QA `approved_for_render`와 `accepted_visual` 상태를 지원하지만 각 모드의 자동 지표는 다름.
+- **M-C 어댑터는 최종 3D 렌더 경로다.** 캐릭터/리그/모션/소품 capability를 preflight에서 확인하고, 불가능하면 `blocked/unsupported`로 반환한다. 실사 프리비즈를 M-C로 라우팅하지 않는다. 상세 [M-C 제작 방식](../specs/MC_3D_ANIMATION_PIPELINE.md).
 - 생성형 모델이 3D·객체 위치를 완전히 따르거나 상품 로고를 정확히 출력한다고 단정 금지.
 - '실사+애니 장면이 한 프로젝트 안에서 혼합 가능'은 기존 D34 프로젝트당 모드 고정과 충돌하기 때문에 현행에 자동 지원 금지. 별도 결정/렌더 평가 후에만 가능.
 - 기존 '목소리' 기반 오디오 우선 제작과 문자/레퍼런스 기반 빠른 감독 흐름은 별도 입력 어댑터로 연결.

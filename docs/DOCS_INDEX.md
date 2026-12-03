@@ -71,6 +71,17 @@
 - [M-B 2D 품질·기법 비교 실험](experiments/2D_ANIMATION_VALIDATION.md): 단순/복잡 동작·사용자 참조 이미지/스타일 fidelity, 시간적 안정·모델 비용 검증.
 - 기존 M-B 최초 컷아웃 기술 범위는 **역사 기록**, 이 문서가 그 목표를 폐기하지는 않는다.
 
+## 2026-12-03 M-C 완성형 3D 애니메이션 정본
+
+| 구분 | 문서 | 역할 |
+|---|---|---|
+| **M-C 제작 방식** | [`specs/MC_3D_ANIMATION_PIPELINE.md`](specs/MC_3D_ANIMATION_PIPELINE.md) | 최종 3D 렌더 정의·리깅/모션/리타기팅/일관성·M-C-01~05·기술 후보·오너 결정 |
+| **M-C 검증** | [`experiments/MC_3D_ANIMATION_VALIDATION.md`](experiments/MC_3D_ANIMATION_VALIDATION.md) | MCV-01~12, 3~5초 파일럿, 접촉/수정/재현성/육안 기준, 현재 `not_run` |
+
+- M-C는 **최종 결과물이 3D 렌더인 캐릭터 애니메이션**이며, M-A 실사 프리비즈와 별개다.
+- 모션은 재사용·AI 생성·수동 키프레임·절차·혼합을 허용하고, 코드 계산을 기본값으로 강제하지 않는다.
+- Blender·리깅된 캐릭터·모션·GPU 실행이 없어 현재 실제 렌더 검증은 `blocked`다.
+
 ## 2026-12-03 기술 고도화·오너 승인·에이전트 작업 기준
 
 | 구분 | 문서 | 역할 |
