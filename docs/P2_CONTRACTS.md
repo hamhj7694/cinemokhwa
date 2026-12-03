@@ -51,8 +51,8 @@
 > `p2.intent.v1`, `p2.storyboard.v1`, `p2.edit.v1`은 **새 제안 스키마**이며 아직 코드로 확정되지 않았다. H-002에 영향을 주므로 정본 v1 동결 이전에 A1이 계약 fixture·소비자 테스트를 함께 작성해야 한다.
 
 - `request_id`: 원문 프롬프트와 그 근거를 담는 하나의 사용자 요청.
-- `scene_id`: 내용/사건의 안정 ID. `variant_id`: 같은 scene의 1~3 대안 ID. `selected_variant_id`는 해당 scene당 0 또는 1개.
-- `shot_id`: **승인돼 실제 제작 대상이 된 샷**(scene와 1:1 고정 아님). `variant_id`와 동일한 개념으로 사용하지 않는다.
+- `scene_id`: 기존 `script.json`의 정수 `scenes[].id`와 호환되는 **정수 안정 ID**. 새로운 장면은 새 정수 ID로 배정하고 순서 변경으로 재번호를 매기지 않는다. `variant_id`: 같은 scene의 1~3 대안 문자열 ID. `selected_variant_id`는 해당 scene당 0 또는 1개.
+- `shot_id`: **승인돼 실제 제작 대상이 된 샷**(문자열, scene와 1:1 고정 아님). `variant_id`와 동일한 개념으로 사용하지 않는다.
 - `edit_id`: 비파괴 편집 작업, `source_version_id`는 이전 결과 불변 노드, `clip_version_id`는 새 결과.
 - `intent`: `explicit_facts / hard_constraints / soft_preferences / inferred_defaults / open_questions / director_translation` 분리. 추정값을 사용자 확정 요구로 기재 금지.
 - `variant_count_default` 및 scene override는 `1|2|3`. AI는 카메라·감정·구도에 의미 있는 차이를 내되 `hard_constraints` 위반 금지.
