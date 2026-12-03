@@ -29,6 +29,18 @@
 
 상세: [Adaptive Previs](design/ADAPTIVE_PREVIS.md) · [실험 계획](experiments/P2_PREVIS_VALIDATION.md) · 파트별 명세 [A2 Blender](specs/PREVIS_A2.md) / [A3 이미지](specs/APPEARANCE_A3.md) / [A4 LTX](specs/LTX_GUIDE_A4.md) / [A5 QA](specs/QUALITY_A5.md). 신규 H-021/022/023은 [P2_ROADMAP](P2_ROADMAP.md).
 
+### 2026-12-03 Vibe Video 분업 계약
+
+- **A0 기획/연출:** 사용자 원문 의미 보존·전문 연출 제안의 타당성, 변형 가능한 사실/잠금, 후보 간 실질 차이·사용자 승인 기준.
+- **A1 계약/통합:** `intent/scene/variant/shot/edit/version` ID와 승인 상태·캐시 DAG, 원본 append-only. `P2_CONTRACTS.md` v1을 동시 갱신할 단일 소유자.
+- **A2 Blender:** 사용자가 승인한 variant에서 camera/root/pose 등 프리비즈를 생성. 후보 1~3개가 자동으로 3개 Blender 영상 GPU 렌더를 의미하지 않도록.
+- **A3 이미지/에셋:** 연출안 미리보기 1~3개, 기존 캐릭터·브랜드 상품 동일성/출처/사용권, 실제 광고 상품 로고 보존.
+- **A4 영상:** 승인된 키샷 우선 생성과 시간구간 retake/ROI 비디오 편집 모델의 개별 adapter 실험. 설치 안 된 IC-LoRA를 지원 기능으로 표시 금지.
+- **A5 QA:** 사용자 의도 위반, 후보 중복, ROI mask 밖 변경량, 시간 경계, logo/SKU 정확성, 영상 모델 12GB 실측·결과 육안.
+- **A6 UX:** 전문용어 없는 자연어 입력·AI 해석 이유·장면별 1/2/3 연출안 비교·선택·승인·영역/타임라인 수정·버전 되돌리기 UI.
+
+**GPU 없는 mock 기획/승인 구현과 실제 GPU/웹 UI 구현을 분리.** H-024~031 세부는 [P2_ROADMAP](P2_ROADMAP.md)와 [VIBE_VIDEO_WORKFLOW](design/VIBE_VIDEO_WORKFLOW.md) 참조.
+
 ## 2. 에이전트 호출용 작업 티켓 템플릿
 ```text
 [Ticket] H-### / 역할 / 상태: ready|blocked
