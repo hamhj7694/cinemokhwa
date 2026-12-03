@@ -3,6 +3,22 @@
 > 2026-11-26. 목적: 다음 세션/에이전트가 오래된 지침을 최신 계획으로 오인하지 않게 한다.
 
 ## 어떤 문서를 언제 읽나?
+## 2026-12-03 최상위 제품 정본 (구현 완료와 별개)
+
+| 우선순위 | 파일 | 규범 |
+|---|---|---|
+| **1 제품 북극성** | [`product/PRODUCT_NORTH_STAR.md`](product/PRODUCT_NORTH_STAR.md) | **비전공자·바이브영상·AI 감독·목소리/영화 브랜드 의미** |
+| **2 원 기획 보존** | [`product/ORIGINAL_SCOPE_TRACEABILITY.md`](product/ORIGINAL_SCOPE_TRACEABILITY.md) | **M-A 실사, M-B 2D, M-C 3D, T0, 녹음/장르/편집/화풍** 누락 방지 |
+| **3 감독 대화 상세** | [`specs/DIRECTOR_DIALOGUE_A0_A1.md`](specs/DIRECTOR_DIALOGUE_A0_A1.md) | 짧은 느낌 입력·적극 질문·전문 연출·의도 보존 |
+| **4 렌더 모드 상세** | [`specs/MULTIMODE_CREATION_STRATEGY.md`](specs/MULTIMODE_CREATION_STRATEGY.md) | 실사/2D/3D 기술 경로와 실제 상태 분리 |
+| **5 통합 아키텍처** | [`architecture/CREATION_EXPERIENCE_SYSTEM.md`](architecture/CREATION_EXPERIENCE_SYSTEM.md) | Input → Director → 1~3 콘티 → 승인 → Render Router → 품질/수정 |
+| **6 개발 순서** | [`operations/BUILD_SEQUENCE_2026-12-03.md`](operations/BUILD_SEQUENCE_2026-12-03.md) | H-002~038 및 모드별 시험의 선행/병렬 게이트 |
+| **7 수용 기준** | [`experiments/VIBE_DIRECTOR_ACCEPTANCE.md`](experiments/VIBE_DIRECTOR_ACCEPTANCE.md) | 감독 질문·고품질·실사/2D/3D/오디오/보존 평가 |
+| **8 결정·감사** | [`adr/ADR-003-voice-vibe-multimode.md`](adr/ADR-003-voice-vibe-multimode.md), [`PLANNING_AUDIT_2026-12-03.md`](PLANNING_AUDIT_2026-12-03.md) | 초기 voice-first와 최신 Vibe Video 충돌 해소, 46 MD/82 tree 검사 범위 |
+
+> **우선순위 규칙:** 제품 정체성/초기 범위는 위 문서가 현재 정본, **기술 단계·데이터**는 아래 `P2_REQUIREMENTS/ARCHITECTURE/CONTRACTS/ROADMAP`, 과거 `PRD/DESIGN/TASKS`는 역사 기록(미구현을 구현처럼 표시 금지). 역사 문서 내용과 제품 정체성이 다를 때 새 ADR로 결정한다.
+
+
 
 | 상태 | 파일 | 역할 |
 |---|---|---|
