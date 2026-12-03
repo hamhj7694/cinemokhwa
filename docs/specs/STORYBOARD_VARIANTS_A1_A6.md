@@ -3,8 +3,8 @@
 > 2026-12-03 / 구현 전. 관련 [Vibe Video Workflow](../design/VIBE_VIDEO_WORKFLOW.md), [P2_CONTRACTS](../P2_CONTRACTS.md).
 
 ## 핵심 구조
-- `scene_id`는 의미/사건/인물/시간 범위. 서로 다른 연출안은 **같은 scene_id**를 공유.
-- `variant_id`는 후보 연출안의 불변 ID(예 `scene-01-vA`). 수정하면 새 revision/parent variant 생성.
+- `scene_id`는 기존 `script.json`과 호환되는 **정수 ID**(예 1). 같은 프로젝트 안에서는 장면 순서를 바꾸어도 재번호를 매기지 않고 안정적으로 유지한다. 서로 다른 연출안은 같은 `scene_id`를 공유. 기존 스크립트 밖 새 장면도 기존 ID와 충돌하지 않는 새 정수 부여.
+- `variant_id`는 후보 연출안의 불변 **문자열** ID(예 `scene-01-vA`). 수정하면 새 revision/parent variant 생성.
 - `shot_id`는 선택되어 실제 제작 대상인 샷 ID. 선택 전 후보에 선제 생성 금지. 장면을 여러 샷으로 확장하는 작업은 별도 사용자 승인 필요.
 - `variant_count_default=1`, 장면별 개별 override `1..3`; 값 범위를 벗어나면 거부.
 - 매 variant마다 `angle`, `framing`, `camera_motion`, `blocking`, `emotional_focus`, `lens_intent`, `rationale` 기록.
@@ -19,7 +19,7 @@
   "project_id": "proj-demo",
   "variant_count_default": 1,
   "scenes": [{
-    "scene_id": "scene-01",
+    "scene_id": 1,
     "intent_id": "req-001",
     "variant_count": 3,
     "locked_facts": ["person:char-01", "place:alley", "runs left to right"],
