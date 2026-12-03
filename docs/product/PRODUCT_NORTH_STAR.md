@@ -51,7 +51,13 @@
 
 **브랜딩 문구는 제안**이며 사용자 최종 카피 확정 전 UI/로고에 영구 고정하지 않는다.
 
-## 7. 관련 정본
+## 7. 최신 기술과 제품 가치의 관계 (2026-12-03)
+
+**목표와 사용자 경험은 합의됨, 구현 기술은 계속 발전 가능.** 사용자 요청·레퍼런스·장면에 맞는 '바이브영상'을 구현하기 위해 최신 실사·2D·3D·AI 감독·영상 편집 기술을 적극 연구·비교한다. 단 **기술이 새롭거나 파라미터가 크다는 이유만으로 성공 판정하지 않는다**. 품질·제어·시간/VRAM·라이선스·원본 보존을 검증하고 중요한 도입 결정은 사용자에게 선택지·근거를 보고하여 승인받는다.
+
+[기술 조사](../operations/TECH_RADAR_AND_EVALUATION.md) · [오너 승인](../operations/OWNER_DECISION_GATES.md) · [에이전트 작업 지침](../operations/AGENT_EXECUTION_PLAYBOOK.md).
+
+## 8. 관련 정본## 7. 관련 정본
 
 - [원 기획 보존](ORIGINAL_SCOPE_TRACEABILITY.md) · [공통 제작 구조](../architecture/CREATION_EXPERIENCE_SYSTEM.md)
 - [AI 감독 대화 명세](../specs/DIRECTOR_DIALOGUE_A0_A1.md) · [제작 모드 전략](../specs/MULTIMODE_CREATION_STRATEGY.md)
