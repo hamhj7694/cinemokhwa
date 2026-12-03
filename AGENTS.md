@@ -8,7 +8,7 @@
 
 - **읽기 우선:** [제품 정체성](docs/product/PRODUCT_NORTH_STAR.md) → [원 기획 범위 추적표](docs/product/ORIGINAL_SCOPE_TRACEABILITY.md) → [AI 감독 질문·연출 명세](docs/specs/DIRECTOR_DIALOGUE_A0_A1.md) → [실사/2D/3D 제작 명세](docs/specs/MULTIMODE_CREATION_STRATEGY.md) → [통합 아키텍처](docs/architecture/CREATION_EXPERIENCE_SYSTEM.md) → 기존 `P2_` 계약/로드맵/자기 팀 명세.
 - **브랜드:** 씨네목화 = 목(목소리)+화(영화), 영상 비전공자의 감각적인 한마디도 사용 가능. AI는 중요한 맥락을 **적극적으로 질문**하고, 나머지는 전문 연출안으로 보완하되 사용자 사실/브랜드/핵심 사건을 마음대로 바꾸지 않는다. **질문 3턴 강제 상한 금지**.
-- **원래 제품 범위 유실 금지:** `M-A` 실사 / `M-B` 2D / `M-C` 3D 애니메이션 / `T0` 보조컷, 실제 음성·전사·TTS/립싱크, 화풍/장르, 1~3 콘티·키샷 승인, 비파괴 편집/자산관리·재개, 품질 QA.
+- **원래 제품 범위 유실 금지:** `M-A` 실사 / `M-B` 2D / `M-C` 3D 애니메이션 / `T0` 보조컷, 실제 음성·전사·TTS/립싱크, 화풍/장르, 1~3 콘티·키샷 승인, 비파괴 편집/자산관리·재개, 품질 QA. **M-B는 컷아웃만으로 완료 아님:** 사용자 요청/레퍼런스에 맞춰 cutout·frame-by-frame·generative·hybrid을 비교하고 **고급 2D 품질**을 검증할 것. [2D 기술선택 명세](docs/specs/ADAPTIVE_2D_ANIMATION_A3_A4.md).
 - **구현 혼동 금지:** Blender **실사 프리비즈**는 M-C **완성 3D 애니**가 아님. 현재 M-B/M-C 파이프라인·음성 UX·풀 P2는 미구현. AI 감독, 1080p 영상, 로컬 무제한이 자동으로 고품질이라는 주장 금지.
 - 현행 설계 변경은 [ADR-003](docs/adr/ADR-003-voice-vibe-multimode.md)와 [수용 실험](docs/experiments/VIBE_DIRECTOR_ACCEPTANCE.md) 기준으로 작성. 과거 D1~72/FR1~25/실측은 **역사 근거**로 보존하고 README/현행 PRD 문구 충돌 시 최신 정본의 범위 해석을 따른다.
 
