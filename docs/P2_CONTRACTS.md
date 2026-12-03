@@ -65,6 +65,39 @@
 
 JSON fixtures/관계: [Vibe Director](specs/VIBE_DIRECTOR_A0_A1.md), [멀티 연출안](specs/STORYBOARD_VARIANTS_A1_A6.md), [선택적 편집](specs/NONDESTRUCTIVE_EDIT_A1_A5_A6.md).
 
+## 2026-12-03 AI 감독·3모드 렌더러 확장 계약 (아직 v1 동결 전)
+
+**현재 v0.1은 P2 실사 특화**. 새 데이터 객체는 구현 전 H-002/A1이 기존 P1 script schema2를 깨지 않는 별도 `p2.` 네임스페이스로 검증해야 한다.
+
+```json
+{
+  "schema_version": "p2.project_intent.v1",
+  "project_id": "proj-vibe-01",
+  "input_modalities": ["text"],
+  "render_mode": "M-B",
+  "output_visual_style": "2d_cel",
+  "mode_source": "user_selected",
+  "voice_input": {"present": false, "audio_uri": null, "transcript_uri": null, "transcript_reviewed": false},
+  "director_state": "proposal_ready",
+  "director_questions": [],
+  "intent_ref": "intent_brief.json",
+  "storyboard_ref": "storyboard.json",
+  "approval_ref": "approvals.json"
+}
+```
+
+- `render_mode`: **M-A (실사) | M-B (2D) | M-C (3D)**. `T0`는 ancillary shot adapter로 표기하고 기술 경로를 전체 프로젝트 모드로 단순히 바꾸지 않는다.
+- `output_visual_style`: 모드와 분리된 스타일 프리셋·자산 요건. 스타일과 모드의 호환성은 `capabilities`로 검사. `M-B` + `realistic_cinematic` 같은 불일치는 사용자에게 재확인/거부 또는 지원 가능한 대체 제안.
+- `input_modalities`: `text | recorded_voice | audio_upload | image | video | asset`; ASR 미지원 시 녹음 실제 처리를 성공으로 표시하지 않는다.
+- `director_state`: 받은 상태/이해/핵심 질문/추천/변형안/사용자 승인으로 구분. `audio_uri`는 run 상대 경로·암호화/개인정보 정책 필요, 사용자 미제공이면 `null`.
+- `renderer.capabilities`: `mode/style/accepted_input_types/available_model_and_license/peak_vram_measured/status/quality_gate`. P1·P2 실사와 향후 2D·3D 기술을 공통 인터페이스로 연결하되 필수값/에러는 fixture 테스트 후 확정.
+- `scene_id`는 P1 호환 정수, `variant_id`는 같은 장면의 다른 구도 후보, `shot_id`는 선택/렌더 단위. **음성 transcript correction은 original audio 덮어쓰기가 아닌 새로운 입력 revision**.
+- `input_manifest`/장면·스타일·모드/참조 해시, 사용자 승인, 비용/시간, 선택된 키샷, 실패 원인, 편집·모델 버전을 **DAG 캐시 키**로 추적.
+- 프로젝트당 모드 하나 고정(D34/D59). 샷별 `T0` 보조는 예외. **혼합 실사+애니 영상은 미래 ADR 전까지 지원 완료라고 표기 금지**.
+- 공통 `render_adapter.plan/preview/render/verify/edit_or_retake`는 **모듈 인터페이스 제안**, 현재 Python 코드에 존재한다는 의미 아님.
+
+참조: [통합 아키텍처](architecture/CREATION_EXPERIENCE_SYSTEM.md) · [모드별 상세](specs/MULTIMODE_CREATION_STRATEGY.md) · [질문/감독 명세](specs/DIRECTOR_DIALOGUE_A0_A1.md).
+
 ## 저장 구조 제안
 ```text
 C:/Users/mbc/mokhwa/work/<run_id>/   # run_id must start with p2-
