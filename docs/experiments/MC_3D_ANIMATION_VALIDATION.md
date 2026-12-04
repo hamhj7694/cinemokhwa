@@ -146,8 +146,9 @@
 
 - **방법:** 사용자가 실제 24fps MP4를 처음부터 끝까지 본다. 스틸 이미지/contact sheet만으로 대체하지 않는다.
 - **질문:** 같은 인물인가? 동작이 자연스러운가? 접촉/무게가 맞는가? 카메라가 의도와 맞는가? 다시 보고 싶은가?
-- **합격:** `human_review.verdict=accepted` + 근거.
+- **합격:** `human_review.verdict=accepted_visual` + 근거.
 - **실패:** `needs_review`/`failed` + 구체적 결함.
+- **파일럿 검수 양식**은 [MCV-12 육안 체크리스트와 verdict 템플릿](MC_3D_VISUAL_REVIEW.md)을 사용한다.
 
 ## 6. 지표 정의 (초기 가설, 파일럿 후 보정)
 
