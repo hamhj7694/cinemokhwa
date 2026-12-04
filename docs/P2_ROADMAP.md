@@ -113,7 +113,7 @@ H4 [다객체/프레임 앵커] → H5 [다샷/연결/속도] → H6 [API·UI/�
 
 > 2026-12-03 H-036 상태: **MCV-02 기술 파일럿 완료(`done_technical`)** — Rain v4 + Blender 5.2.5 LTS, 108f(4.5s)·24fps·1280x720 EEVEE MP4. 증거: [MCV-02 실행 기록](experiments/MC_3D_ANIMATION_VALIDATION.md#81-실행-기록--mcv-02--mcv-04-2026-12-03).
 >
-> 2026-12-04 H-036 상태: **`needs_review` → 방향 B(프리비즈/블로킹 재배치) 확정.** 오너 육안 판정에서 손목 꺾임·발 변형·무표정이 확인됐다. A 테스트(손목·발 리그, PR #29)는 수치 기준을 충족했지만 병합하지 않고 증거로 보존한다. 최종 3D 품질 트랙은 재개 승인 전까지 보류하며, H-036 산출물은 M-A 프리비즈/블로킹 용도로만 쓴다. [MCV-12 검수](experiments/MC_3D_VISUAL_REVIEW.md) · [검증 §8.2](experiments/MC_3D_ANIMATION_VALIDATION.md). B-01 범위: [3D 프리비즈/블로킹 범위 정의](specs/MC_3D_PREVIS_SCOPE.md) (오너 확인 대기).
+> 2026-12-04 H-036 상태: **`needs_review` → 방향 B(프리비즈/블로킹 재배치) 확정.** A 테스트(PR #29)는 수치 기준을 충족했지만 병합하지 않고 증거로 보존한다. 최종 3D 품질 트랙은 재개 승인 전까지 보류하며, H-036 산출물은 M-A 프리비즈/블로킹 용도로만 쓴다. B-01 범위 승인·B-02 1차 실행 완료(기술): clay 5샷 렌더, B-S1 오너 육안 통과, B-S2/B-S3 육안 대기. [검증](experiments/MC_3D_PREVIS_VALIDATION.md) · [범위](specs/MC_3D_PREVIS_SCOPE.md).
 
 **병렬 가능한 2개 트랙:** (A) 실사 최신 영상 품질 회귀 H-032, (B) GPU 없는 감독/계약·기획 mock H-024/H-025/H-026/H-033; GPU 12GB 실행 시 직렬. A1 H-002 schema와 H-024/033 사이 **계약 순환 의존 회피**를 위해 초안 joint 리뷰→fixture→contract freeze 순.
 
