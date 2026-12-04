@@ -107,9 +107,11 @@ H4 [다객체/프레임 앵커] → H5 [다샷/연결/속도] → H6 [API·UI/�
 | H-033 감독 적극 질문 | A0+A1+A6 | H-024 계약 초안과 H-002 joint schema 협의 | 짧은 프롬프트에서 필수 질문·전문 추천, 오해/과잉 장면 추가 최소화 |
 | H-034 공통 render router | A1+A2+A3+A4 | H-002 동결+세 모드 fake fixture | `M-A/M-B/M-C/T0` capability, `style` 구분, 승인 clip+manifest 공통 계약 |
 | H-035 2D 첫 기법 파일럿 | A3+A5 | H-034 mock, 권리 확인 2D 에셋 | 3~5초 **컷아웃은 기법별 초기 기술 대조군**, 선·색/움직임 지속·실제 수용 검토; **고급 2D 최종 지원 완료 아님** |
-| H-036 3D 애니 파일럿 | A2+A5 | H-034 mock, 사용가능 3D asset, Blender setup | 3~5초 카메라+캐릭터 rig/물체 모션, **최종 3D 렌더**(실사 프리비즈와 별개) |
+| H-036 3D 애니 파일럿 | A2+A5 | H-034 mock, 사용가능 3D asset, Blender setup | 3~5초 카메라+캐릭터 rig/물체 모션, **최종 3D 렌더**(실사 프리비즈와 별개). 상세 [M-C 제작 방식](specs/MC_3D_ANIMATION_PIPELINE.md) · [검증](experiments/MC_3D_ANIMATION_VALIDATION.md), M-C-01~05 |
 | H-037 범위 누락 회귀 | A1+A5 | 각 H-### 코드/문서 PR마다 | M-A/M-B/M-C/T0, 실제 음성, 화풍/장르, 감독, 편집, 캐시, 브랜드 자산/출처/라이선스 체크 |
 | H-038 감독 추천 UX 검증 | A0+A6+A5 | H-033/H-035/H-036 최소 결과 | 비전공자 감독 설명·질문 빈도·콘티 비교·모드 선택의 유용성 검증 |
+
+> 2026-12-03 H-036 상태: **MCV-02 기술 파일럿 완료(`done_technical`)** — Rain v4 + Blender 5.2.5 LTS, 108f(4.5s)·24fps·1280x720 EEVEE MP4. 육안 수용(MCV-12)과 리타기팅·소품·표정은 미실시. 증거: [MCV-02 실행 기록](experiments/MC_3D_ANIMATION_VALIDATION.md#81-실행-기록--mcv-02--mcv-04-2026-12-03).
 
 **병렬 가능한 2개 트랙:** (A) 실사 최신 영상 품질 회귀 H-032, (B) GPU 없는 감독/계약·기획 mock H-024/H-025/H-026/H-033; GPU 12GB 실행 시 직렬. A1 H-002 schema와 H-024/033 사이 **계약 순환 의존 회피**를 위해 초안 joint 리뷰→fixture→contract freeze 순.
 

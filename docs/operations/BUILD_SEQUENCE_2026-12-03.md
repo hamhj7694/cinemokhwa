@@ -40,7 +40,7 @@
 - H-021 adaptive previs/contract + 모드별 `capabilities`(M-A/M-B/M-C/T0), model/asset/license/VRAM 지원상태.
 - M-A 3~5초 고품질 샘플 우선: P1 Wan baseline vs P2 LTX, prompt/first image/guide 채널 A/B 실험. Blender static→시간축 coarse는 필요 시 검증.
 - M-B 2D: 먼저 컷아웃/rig 3~5초로 단순 움직임 기술 테스트. **이것은 최종 목표가 아님**. 이어 동일 캐릭터/장면의 프레임별 작화·생성형 2D·혼합 방식 중 최소 1개를 액션·표정·레퍼런스 보존 테스트에서 비교, 결과에 따라 샷별 기법 라우팅. [2D 적응형 기법](../specs/ADAPTIVE_2D_ANIMATION_A3_A4.md) / [실험](../experiments/2D_ANIMATION_VALIDATION.md).
-- M-C 3D: Blender 정적인 P1 layout을 완성 애니로 오인 금지. 3~5초 시간축 rig/asset/lighting/움직임 렌더, 시작은 이미 준비된 사용 가능한 테스트 에셋.
+- M-C 3D: Blender 정적인 P1 layout을 완성 애니로 오인 금지. 3~5초 시간축 rig/asset/lighting/움직임 렌더, 시작은 이미 준비된 사용 가능한 테스트 에셋. 최소 파일럿 **걷기→정지→손 흔들기** 3~5초·24fps, 이후 소품 접촉/표정/자연어 수정/전략 비교 순. 모션은 재사용·AI·수동·절차·혼합을 허용하며 코드 계산을 기본 강제하지 않는다. [M-C 제작 방식](../specs/MC_3D_ANIMATION_PIPELINE.md) · [검증](../experiments/MC_3D_ANIMATION_VALIDATION.md).
 - T0: depth/parallax 정적 이미지 컷 3~5초, 왜곡·정면/경계.
 - 모드 3개가 렌더할 줄 안다고 말하기 전에 **각 모드 E2E + 24fps 육안 기준**. early prototype에서 비디오엔진 전체 통합 강제 금지.
 - **Gate R:** renderer가 공용 approved shot JSON을 읽고 `clip+manifest+status+evaluation` 생성. 모드별 장단점/품질·비용 기록.
@@ -74,7 +74,7 @@
 | H-033 | A0+A1+A6 | 질문 전략/Director proactivity/모호성 테스트 | H-024 contract draft |
 | H-034 | A1+A2+A3+A4 | Render Router 공통 capability/모드/화풍 계약 | H-002 + 모드별 fake fixtures |
 | H-035 | A3+A5 | 2D 컷아웃 최소 3~5초 독립 파일럿 | H-034 mock, 권리 확인 에셋 |
-| H-036 | A2+A5 | 3D Blender 애니메이션 최소 3~5초 독립 파일럿 | H-034 mock, 사용 가능 3D asset |
+| H-036 | A2+A5 | 3D Blender 애니메이션 최소 3~5초 독립 파일럿 ([M-C-01~05](../specs/MC_3D_ANIMATION_PIPELINE.md), [검증](../experiments/MC_3D_ANIMATION_VALIDATION.md)) | H-034 mock, 사용 가능 3D asset |
 | H-037 | A1+A5 | 세 모드/음성/화풍·T0/부분수정 **요구사항 유실 방지 회귀** | 문서·계약 및 fixture |
 | H-038 | A0+A1 | 장르/감독/스타일/모드 추천의 UX 사용자 검증 | H-033~036 결과 |
 

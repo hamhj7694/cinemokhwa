@@ -23,7 +23,7 @@
 | M-A 실사 영상 | 기존 Wan2.2 기준선 vs LTX-2.5 공식 I2V / First+Last / two-stage | 비교 필요 | [LTX 공식 I2V](https://docs.ltx.io/open-source-model/usage-guides/image-to-video/) 및 [워크플로 호환](https://docs.ltx.io/open-source-model/reference/workflow-asset-compatibility/) 참고. 현재 씨네목화 P2 완결 품질 미승인 |
 | 공간·카메라/모션 제어 | Blender 가이드, LTX Layout-to-Render, sparse-track Motion Control | 연구 후보 | [LTX Motion Control](https://docs.ltx.io/open-source-model/feature-guides/structural-control/motion-control/). 가이드 종류·필요한 모델 자산·VRAM 별도 |
 | M-B 고급 2D | 리깅/컷아웃·프레임별 작화·생성형 2D·혼합 | 기존 [적응형 2D 명세](../specs/ADAPTIVE_2D_ANIMATION_A3_A4.md)에 따라 비교 | **캐릭터/선/색/움직임 품질**이 채택 기준. [Blender Grease Pencil](https://docs.blender.org/manual/en/4.5/editors/dope_sheet/modes/grease_pencil.html) 관련 기능 존재 자체는 E2E 자동화 근거 아님 |
-| M-C 3D 최종 애니 | Blender 애니메이션·리그/카메라·렌더링, 재사용 가능한 자산 | 독립 파일럿 필요 | 실사 Blender 프리비즈와 M-C 최종 3D는 다름 |
+| M-C 3D 최종 애니 | Blender 애니메이션·리그/카메라·렌더링, 재사용 가능한 자산 | 독립 파일럿 필요 | 실사 Blender 프리비즈와 M-C 최종 3D는 다름. 후보: Rigify/기존 rig, UniRig(MIT, 8GB 경계), TRELLIS.2(24GB·Linux), Hunyuan3D(대한민국 라이선스 제외). 상세 [M-C 제작 방식](../specs/MC_3D_ANIMATION_PIPELINE.md) |
 | 시간/영역 수정 | 샷 교체, 비디오 마스크 추적, 인페인팅/합성 | 단계적 연구 | [SAM 2 공식 repo](https://github.com/facebookresearch/sam2): 비디오 마스크 전파 후보. 편집한 상품 라벨이 원본과 같다는 보장 아님 |
 | AI 감독/이해 | 제약 추출·질문 정책·레퍼런스 이해·카메라 명세, 텍스트/음성/영상 인풋 | GPU 없는 구조/평가부터 | 간단한 요청, 과잉 추론, 브랜드 객체 동일성, 1~3 콘티 차별화를 검증 |
 | 오디오/나레이션 | ASR·TTS·립싱크·음성 보존·자막·BGM | 초기 기능 보존, 도입 전 개별 기술 조사 | 언어·발화시간·저작권·인물 권리·모드별 동기화 평가 |
