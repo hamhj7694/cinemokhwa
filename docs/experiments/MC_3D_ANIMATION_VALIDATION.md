@@ -3,7 +3,7 @@
 > 2026-12-03 / **테스트 설계 + 1차 파일럿 실행 기록.**
 > 대상: [M-C 상세 기술 기획](../specs/MC_3D_ANIMATION_PIPELINE.md) · [H-036](../P2_ROADMAP.md) · [공통 테스트 계층](../P2_TEST_PLAN.md) · [수용 검증](VIBE_DIRECTOR_ACCEPTANCE.md).
 >
-> 상태: **부분 실행.** MCV-02/MCV-04의 기술 검증은 `done_technical`(108f MP4 렌더 완료). **MCV-12 육안 수용은 아직 `not_run`** — 실제 영상을 사람이 보고 판정해야 한다. MCV-03/05~11은 `not_run`이다. 이 문서의 수치 기준은 **초기 가설**이며, 파일럿 후 보정한다.
+> 상태: **1차 파일럿 판정 완료 — `needs_review`.** MCV-02/MCV-04의 기술 검증은 `done_technical`(108f MP4 렌더 완료). MCV-12 육안 수용은 **불합격(needs_review)**: 손목 꺾임, 걷기 중 발 변형, 무표정, 전반적 어색함. MCV-03/05~11은 `not_run`이다. 이 문서의 수치 기준은 **초기 가설**이며, 판정에 따라 재검토한다.
 
 ## 1. 검증 원칙
 
@@ -243,11 +243,14 @@ wall_clock / peak_vram / failures:
   - 실패/수정 1: Blender 5.x는 image_settings.media_type=VIDEO를 먼저 설정해야 FFMPEG 사용 가능
   - 실패/수정 2: 정지 후 최종 스탠스로 발을 블렌딩하면 접지가 미끄러짐(유사 접지점 17개)
     → 멈춘 발 위치를 고정(FOOT_L_STOP/R_STOP)해 해결
-human_review (who, when, verdict, notes): **미실시** — MCV-12 별도
-defects: 소품·표정·리타기팅 없음, 회전 시 오른발 피벗 트위스트 육안 미검증,
+human_review (who, when, verdict, notes): owner, 2026-12-04, **needs_review** —
+  손 흔들기에서 손목·손이 꺾여 고정됨(fail), 걷는 중 발이 구겨짐,
+  회전 피벗은 의도(정면 응시) 기준이면 허용(unsure), 무표정·전반적 어색/불쾌감(fail).
+  상세: MC_3D_VISUAL_REVIEW.md
+defects: 소품·표정·리타기팅 없음, 걷기 중 발 변형, 손목 리그 꺾임,
   Cycles 최종 품질 미실행, 단일 클립
 verdict: done_technical
-next_action: 사용자 24fps 육안 검수(MCV-12) → MCV-03 리타기팅, MCV-05 소품
+next_action: 오너 피드백 반영 — M-C 품질 재시도 여부 결정 또는 프리비즈/블로킹 용도로 범위 재배치
 ```
 
 ## 9. H-036 및 상위 티켓 연결
@@ -272,17 +275,17 @@ next_action: 사용자 24fps 육안 검수(MCV-12) → MCV-03 리타기팅, MCV-
 | MCV-05~07 소품·무게·표정 | `not_run` | 컵 소품·표정 1개 |
 | MCV-08/09 자연어 수정 | `not_run` | M-C-04 |
 | MCV-10/11 전략 비교·재현성 | `not_run` | [비교 준비 완료](../experiments/MC_3D_MOTION_STRATEGY_COMPARISON.md), 에셋 승인 후 실행 |
-| MCV-12 육안 수용 | `not_run` | 24fps MP4 처음부터 끝까지 시청 |
+| MCV-12 육안 수용 | **`needs_review`** — 2026-12-04 오너 시청. 기술 검증은 통과했으나 품질 미달 | 결함 3건 보정 또는 범위 재배치 |
 
 | 남은 차단 | 영향 | 해제 조건 |
 |---|---|---|
-| 육안 판정 | `accepted_visual` 불가 | 사용자가 MP4 시청 후 verdict |
+| 육안 판정 | `needs_review` 확정 — 손목 꺾임·발 변형·무표정 | 결함 보정 재렌더 또는 범위 재배치 |
 | 소품·표정 자산 | MCV-05/07 불가 | CC0/자체 컵, 표정 키 |
 | 리타기팅 대상 리그 | MCV-03 불가 | 두 번째 리그/클립 |
 | peak VRAM | 성능 지표 `null` | nvidia-smi 또는 Blender 통계 |
 | Cycles 최종 품질 | 최종 품질 비교 불가 | Cycles 1샷 렌더 |
 
-**다음 행동:** ① 사용자가 `work/mc3d/pilot/mc3d_pilot_walk_stop_wave.mp4`를 24fps로 시청해 MCV-12 verdict를 기록한다. ② 통과 시 MCV-03(리타기팅)과 MCV-05(컵)로 진행한다. ③ 보류 시 결함(발 미끄러짐/팔 꺾임/카메라/조명)을 분류해 해당 단계만 재실행한다. 이 문서는 육안 verdict 전까지 “검증 완료”가 아니다.
+**다음 행동:** ① 오너 피드백에 따라 **M-C 최종 품질 재시도**와 **프리비즈/블로킹 용도 재배치** 중 방향을 결정한다. ② 재시도 시 손목 리그·걷기 발 변형·표정을 M-C-02/03에서 보정하고 동일 샷으로 재검수한다. ③ 재배치 시 M-A 프리비즈 요구(배치·카메라·앵글)로 범위를 좁히고 M-C 최종 렌더 목표는 보류한다. 이 문서는 `accepted_visual` 전까지 “검증 완료”가 아니다.
 
 ## 11. 비목표
 
