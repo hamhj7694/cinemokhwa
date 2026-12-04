@@ -60,3 +60,19 @@ pilot/
   build_report.json               # 설정·IK 잔차·소요 시간
   render_check.json               # fps/프레임/밝기/이동 검사
 ```
+
+## B-02 clay 프리비즈
+
+위의 `$blender`, `$asset`을 사용한다. 샷은 `B-S1`, `B-S2`, `B-S3a`, `B-S3b`, `B-S3c` 중 하나를 지정한다.
+
+```powershell
+$out = 'work/mc3d/previs/B-S1'
+& $blender --background --factory-startup --python tools/mc3d/build_previs.py -- $asset $out --shot B-S1
+python tools/mc3d/previs_debug_overlay.py "$out/control.json" "$out/clean.mp4" "$out/debug.mp4"
+python tools/mc3d/render_check.py "$out/clean.mp4" $out --expected-frames 108
+```
+
+- 기본값은 24fps, 1280×720, EEVEE 16 samples. `--still-only`는 영상 렌더를 생략한다.
+- 매 실행은 `stills/frame_XXX.png` 4장, `control.json`, `manifest.json`을 남긴다. 영상 렌더 시 `clean.mp4`가 추가된다.
+- `debug.mp4`는 내부 검수용이다. 인코딩에는 H.264 지원 OpenCV 또는 로컬 FFmpeg(`PATH` / `CINEMOKHWA_FFMPEG`)가 필요하다.
+- `render_check.py`는 기본 해상도 기준이다. `B-S2`는 `--expected-frames 96`을 사용한다.
