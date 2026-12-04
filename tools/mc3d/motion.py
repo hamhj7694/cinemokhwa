@@ -93,6 +93,10 @@ class FramePose:
     hand_r: tuple
     head: tuple = (0.0, 0.0, 0.0)   # (pitch, yaw, roll) 월드축 기준 도
     notes: dict = field(default_factory=dict)
+    foot_l_rot: tuple[float, float, float] = (0.0, 0.0, 0.0)  # 월드 XYZ, 도
+    foot_r_rot: tuple[float, float, float] = (0.0, 0.0, 0.0)
+    hand_l_rot: tuple[float, float, float] = (0.0, 0.0, 0.0)  # 손목 추가 XYZ, 도
+    hand_r_rot: tuple[float, float, float] = (0.0, 0.0, 0.0)
 
 
 def position_at(t: float) -> tuple:
@@ -112,28 +116,40 @@ def _plant_xy(t_touchdown: float, side_sign: float) -> tuple:
     )
 
 
+def _foot_step(t: float, offset: float) -> tuple[float, float]:
+    local = t - WALK_START_F - offset
+    k = math.floor(local / STEP_PERIOD)
+    td_prev = WALK_START_F + offset + k * STEP_PERIOD
+    return td_prev, (t - td_prev) / STEP_PERIOD
+
+
 def foot_at(t: float, offset: float, side_sign: float) -> tuple:
     """한 발의 월드 궤적. 접지 중에는 착지 시점 위치에 완전히 고정된다."""
     if t < WALK_START_F:
         return body_to_world(
             WALK_START, WALK_YAW, side_sign * STANCE_SIDE, STANCE_FWD, ANKLE_Z
         )
-    local = t - WALK_START_F - offset
-    k = math.floor(local / STEP_PERIOD)
-    td_prev = WALK_START_F + offset + k * STEP_PERIOD
-    td_next = td_prev + STEP_PERIOD
-    u = (t - td_prev) / STEP_PERIOD
+    td_prev, u = _foot_step(t, offset)
 
     if u < CONTACT_RATIO:
         return _plant_xy(td_prev, side_sign)
 
     s = (u - CONTACT_RATIO) / (1.0 - CONTACT_RATIO)
     prev = _plant_xy(td_prev, side_sign)
-    nxt = _plant_xy(td_next, side_sign)
+    nxt = _plant_xy(td_prev + STEP_PERIOD, side_sign)
     eased = smoothstep(s)
     x = lerp(prev[0], nxt[0], eased)
     y = lerp(prev[1], nxt[1], eased)
     return (x, y, ANKLE_Z + FOOT_LIFT * math.sin(math.pi * s))
+
+
+def _foot_rotation(t: float, offset: float) -> tuple[float, float, float]:
+    _, u = _foot_step(t, offset)
+    if u < CONTACT_RATIO:
+        return (0.0, 0.0, 0.0)
+    s = (u - CONTACT_RATIO) / (1.0 - CONTACT_RATIO)
+    # +X는 정면(-Y)을 아래로, -X는 위로 기울인다.
+    return (14.0 * math.sin(2.0 * math.pi * s), 0.0, 0.0)
 
 
 def stance_foot(root, yaw: float, side_sign: float, fwd: float = STANCE_FWD) -> tuple:
@@ -178,6 +194,8 @@ def pose_walk(t: float) -> FramePose:
         hand_l=body_to_world(pos, WALK_YAW, HAND_SIDE, 0.03 + 0.11 * swing, HAND_Z),
         hand_r=body_to_world(pos, WALK_YAW, -HAND_SIDE, 0.03 - 0.11 * swing, HAND_Z),
         head=(2.0, 2.5 * math.sin(2.0 * math.pi * g * 0.5), 0.0),
+        foot_l_rot=_foot_rotation(t, 0.0),
+        foot_r_rot=_foot_rotation(t, STEP_PERIOD / 2.0),
     )
 
 
@@ -191,6 +209,10 @@ def _blend(a: FramePose, b: FramePose, t: float, frame: int = 0) -> FramePose:
         hand_l=lerp3(a.hand_l, b.hand_l, t),
         hand_r=lerp3(a.hand_r, b.hand_r, t),
         head=lerp3(a.head, b.head, t),
+        foot_l_rot=lerp3(a.foot_l_rot, b.foot_l_rot, t),
+        foot_r_rot=lerp3(a.foot_r_rot, b.foot_r_rot, t),
+        hand_l_rot=lerp3(a.hand_l_rot, b.hand_l_rot, t),
+        hand_r_rot=lerp3(a.hand_r_rot, b.hand_r_rot, t),
     )
 
 
@@ -230,9 +252,13 @@ def neutral_stance(t: float) -> FramePose:
     )
 
 
-def wave_hand(t: float) -> tuple:
+def _wave_phase(t: float) -> float:
     u = (t - RAISE_END_F) / (WAVE_END_F - RAISE_END_F)
-    phase = 2.0 * math.pi * 2.0 * u        # 2회 흔들기
+    return 2.0 * math.pi * 2.0 * u        # 2회 흔들기
+
+
+def wave_hand(t: float) -> tuple:
+    phase = _wave_phase(t)
     side = WAVE_SIDE + WAVE_AMP * math.sin(phase)
     z = WAVE_Z + 0.02 * math.cos(phase)
     return body_to_world(WALK_END, 0.0, side, WAVE_FWD, z)
@@ -244,6 +270,7 @@ def pose_raise(t: float) -> FramePose:
     up = body_to_world(WALK_END, 0.0, WAVE_SIDE, WAVE_FWD, WAVE_Z)
     pose = _blend(base, base, u, int(t))
     pose.hand_r = lerp3(base.hand_r, up, u)
+    # 손목은 흔들기 시작 위상(0도)까지 전완을 따라간다.
     pose.head = (lerp(0.0, -2.0, u), lerp(-6.0, -3.0, u), lerp(0.0, -3.0, u))
     pose.root = (base.root[0], base.root[1], base.root[2] + 0.004 * u)
     return pose
@@ -252,7 +279,9 @@ def pose_raise(t: float) -> FramePose:
 def pose_wave(t: float) -> FramePose:
     pose = neutral_stance(t)
     pose.hand_r = wave_hand(t)
-    sway = math.sin(2.0 * math.pi * 2.0 * (t - RAISE_END_F) / (WAVE_END_F - RAISE_END_F))
+    sway = math.sin(_wave_phase(t))
+    if t < WAVE_END_F:
+        pose.hand_r_rot = (0.0, 0.0, 20.0 * sway)
     pose.root = (pose.root[0], pose.root[1], pose.root[2] + 0.004 + 0.003 * sway)
     pose.head = (-2.0, -3.0 + 1.5 * sway, -6.0)
     pose.hand_l = body_to_world(WALK_END, 0.0, HAND_SIDE, 0.0, HAND_Z - 0.01)

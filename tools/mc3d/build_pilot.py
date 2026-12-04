@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 import bpy
-from mathutils import Matrix, Quaternion, Vector
+from mathutils import Euler, Matrix, Quaternion, Vector
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -28,6 +28,8 @@ if str(HERE) not in sys.path:
 import motion  # noqa: E402
 
 ARM_NAME = "RIG-rain"
+SIDES = ("L", "R")
+IK_CONTROLS = ("MSTR-Foot.L", "MSTR-Foot.R", "IK-Foot.L", "IK-Foot.R", "IK-Hand.L", "IK-Hand.R")
 
 
 def log(msg: str) -> None:
@@ -269,7 +271,7 @@ class RigDriver:
 
     IK 컨트롤의 부모 본이 발/손을 따라 움직이는 구조라 단순 location 대입으로는
     목표에 정확히 닿지 않는다. 그래서 pose.matrix를 목표로 두고 depsgraph를
-    갱신하는 반복 보정으로 수렴시킨 뒤, 그 결과 location을 키로 굽는다.
+    갱신하는 반복 보정으로 수렴시킨 뒤, 위치와 회전을 키로 굽는다.
     """
 
     def __init__(self, arm_obj):
@@ -277,6 +279,7 @@ class RigDriver:
         self.view = bpy.context.view_layer
         self.pb = arm_obj.pose.bones
         self.residuals = {}
+        self.world_to_pose = arm_obj.matrix_world.inverted()
 
         prop = self.pb.get("Properties_IKFK")
         if prop is not None:
@@ -290,35 +293,67 @@ class RigDriver:
                 except Exception:
                     pass
 
-        for name in ("ROOT", "IK-Foot.L", "IK-Foot.R", "IK-Hand.L", "IK-Hand.R"):
-            pb = self.pb[name]
-            pb.rotation_mode = "QUATERNION"
+        # Rain의 손 IK rotation_mode 드라이버가 평가 중 XYZ로 되돌리는 것을 막는다.
+        ik_rotation_modes = {self.pb[name].path_from_id("rotation_mode") for name in IK_CONTROLS}
+        if arm_obj.animation_data is not None:
+            for driver in arm_obj.animation_data.drivers:
+                if driver.data_path in ik_rotation_modes:
+                    driver.mute = True
+        for name in ("ROOT", *IK_CONTROLS):
+            self.pb[name].rotation_mode = "QUATERNION"
         self.head = self.pb["FK-Head"]
         self.head.rotation_mode = "QUATERNION"
 
         self.root_rest = self.arm.data.bones["ROOT"].matrix_local.to_quaternion()
         self.head_rest = self.arm.data.bones["FK-Head"].matrix_local.to_quaternion()
+        arm_world_rot = self.arm.matrix_world.to_quaternion()
+        world_axes = self.arm.matrix_world.to_3x3()
+        self.rest_foot_q = {}
+        self.rest_def_foot = {}
+        self.wrist_rest_offset = {}
+        for side in SIDES:
+            ik_foot = self.arm.data.bones[f"IK-Foot.{side}"]
+            def_foot = self.arm.data.bones[f"DEF-Foot.{side}"]
+            self.rest_foot_q[side] = arm_world_rot @ ik_foot.matrix_local.to_quaternion()
+            self.rest_def_foot[side] = world_axes @ (def_foot.tail_local - def_foot.head_local)
+            rest_fore_q = self.arm.data.bones[f"DEF-Forearm2.{side}"].matrix_local.to_quaternion()
+            rest_hand_q = self.arm.data.bones[f"FK-Hand.{side}"].matrix_local.to_quaternion()
+            self.wrist_rest_offset[side] = rest_fore_q.inverted() @ rest_hand_q
 
     # -- helpers --
     def _world_head(self, pb) -> Vector:
         return self.arm.matrix_world @ pb.head
 
     def reset_ik(self) -> None:
-        for name in ("IK-Foot.L", "IK-Foot.R", "IK-Hand.L", "IK-Hand.R"):
+        for name in IK_CONTROLS:
             self.pb[name].rotation_quaternion = (1, 0, 0, 0)
 
-    def place(self, name: str, target, iters: int = 3, tol: float = 0.002) -> float:
+    def place(self, name: str, target, iters: int = 3, tol: float = 0.002, *,
+              world_rot: Quaternion | None = None) -> float:
         pb = self.pb[name]
         tv = Vector(target)
-        err = 0.0
+        to_pose = self.world_to_pose.to_3x3()
         for _ in range(iters):
             self.view.update()
-            err = (tv - self._world_head(pb)).length
-            if err <= tol:
+            delta = tv - self._world_head(pb)
+            if delta.length <= tol:
                 break
             m = pb.matrix.copy()
-            m.translation = m.translation + (tv - self._world_head(pb))
+            m.translation += to_pose @ delta
             pb.matrix = m
+
+        if world_rot is not None:
+            pose_rot = self.world_to_pose.to_quaternion() @ world_rot
+            self.view.update()
+            m = pb.matrix
+            pb.matrix = Matrix.LocRotScale(m.translation, pose_rot, m.to_scale())
+            # ROLL-Foot 부모 체인이 회전에 반응한 뒤 위치와 회전을 함께 보정한다.
+            for _ in range(2):
+                self.view.update()
+                m = pb.matrix
+                delta = to_pose @ (tv - self._world_head(pb))
+                pb.matrix = Matrix.LocRotScale(m.translation + delta, pose_rot, m.to_scale())
+
         self.view.update()
         err = (tv - self._world_head(pb)).length
         prev = self.residuals.get(name, 0.0)
@@ -339,6 +374,36 @@ class RigDriver:
             @ Quaternion((1, 0, 0), math.radians(pitch))
         )
         self.head.rotation_quaternion = self.head_rest.inverted() @ q @ self.head_rest
+
+
+def _euler_quaternion(degrees: tuple[float, float, float]) -> Quaternion:
+    return Euler(tuple(math.radians(angle) for angle in degrees), "XYZ").to_quaternion()
+
+
+def measure_pose_qc(rig: RigDriver, shot: list[motion.FramePose]) -> dict:
+    """키를 다시 평가해 손목 각도와 rest 기준 발 방향 편차를 측정한다."""
+    scene = bpy.context.scene
+    world_axes = rig.arm.matrix_world.to_3x3()
+    wrist_max = {side: 0.0 for side in SIDES}
+    stance_max = 0.0
+    swing_max = 0.0
+    for pose in shot:
+        scene.frame_set(pose.frame)
+        for side, target in zip(SIDES, (pose.foot_l, pose.foot_r)):
+            hand = world_axes @ rig.pb[f"DEF-Hand.{side}"].vector
+            forearm = world_axes @ rig.pb[f"DEF-Forearm2.{side}"].vector
+            wrist_max[side] = max(wrist_max[side], math.degrees(hand.angle(forearm)))
+            foot = world_axes @ rig.pb[f"DEF-Foot.{side}"].vector
+            deviation = math.degrees(foot.angle(rig.rest_def_foot[side]))
+            if abs(target[2] - motion.ANKLE_Z) <= 1e-6:
+                stance_max = max(stance_max, deviation)
+            else:
+                swing_max = max(swing_max, deviation)
+    return {
+        "wrist_bend_max_deg": wrist_max,
+        "stance_foot_dev_max_deg": stance_max,
+        "swing_foot_pitch_max_deg": swing_max,
+    }
 
 
 def animate(rig: RigDriver, frame_end: int) -> dict:
@@ -362,22 +427,41 @@ def animate(rig: RigDriver, frame_end: int) -> dict:
         rig.reset_ik()
         rig.set_root(pose.root, pose.yaw)
         rig.set_head(*pose.head)
-        e1 = rig.place("IK-Foot.L", pose.foot_l)
-        e2 = rig.place("IK-Foot.R", pose.foot_r)
-        e3 = rig.place("IK-Hand.L", pose.hand_l)
-        e4 = rig.place("IK-Hand.R", pose.hand_r)
-        worst["feet"] = max(worst["feet"], e1, e2)
-        worst["hands"] = max(worst["hands"], e3, e4)
+        for side, target, angles in zip(SIDES, (pose.foot_l, pose.foot_r),
+                                        (pose.foot_l_rot, pose.foot_r_rot)):
+            # 피치는 월드 X축 기준이므로 rest 월드 회전 앞에 곱한다.
+            pitch = angles[0]
+            delta_q = _euler_quaternion((pitch, 0.0, 0.0))
+            world_rot = delta_q @ rig.rest_foot_q[side]
+            # Rain의 발 마스터는 발목과 rest 위치를 공유하며 IK-Toe도 함께 옮긴다.
+            rig.place(f"MSTR-Foot.{side}", target, world_rot=world_rot)
+            err = rig.place(f"IK-Foot.{side}", target, world_rot=world_rot)
+            worst["feet"] = max(worst["feet"], err)
+
+        hands = (("L", pose.hand_l, pose.hand_l_rot), ("R", pose.hand_r, pose.hand_r_rot))
+        for side, target, _ in hands:
+            rig.place(f"IK-Hand.{side}", target)
+        forearm_world = {
+            side: (arm.matrix_world @ rig.pb[f"DEF-Forearm2.{side}"].matrix).to_quaternion()
+            for side in SIDES
+        }
+        for side, target, angles in hands:
+            hand_world = forearm_world[side] @ rig.wrist_rest_offset[side] @ _euler_quaternion(angles)
+            err = rig.place(f"IK-Hand.{side}", target, world_rot=hand_world)
+            worst["hands"] = max(worst["hands"], err)
 
         rig.pb["ROOT"].keyframe_insert("location", frame=f)
         rig.pb["ROOT"].keyframe_insert("rotation_quaternion", frame=f)
-        for name in ("IK-Foot.L", "IK-Foot.R", "IK-Hand.L", "IK-Hand.R"):
+        for name in IK_CONTROLS:
             rig.pb[name].keyframe_insert("location", frame=f)
+            rig.pb[name].keyframe_insert("rotation_quaternion", frame=f)
         rig.head.keyframe_insert("rotation_quaternion", frame=f)
 
     log(f"baked {len(shot)} frames, worst residual feet={worst['feet']*1000:.1f}mm "
         f"hands={worst['hands']*1000:.1f}mm")
-    return {"frames": len(shot), "worst_residual_m": worst}
+    qc = measure_pose_qc(rig, shot)
+    qc["worst_residual_m"] = worst
+    return {"frames": len(shot), "worst_residual_m": worst, "qc_v2": qc}
 
 
 # ---------------------------------------------------------------- rendering
@@ -469,6 +553,8 @@ def main() -> int:
     ))
 
     anim_report = animate(rig, opts["frame_end"])
+    qc_v2 = anim_report.pop("qc_v2")
+    log(f"qc_v2: {json.dumps(qc_v2)}")
 
     if opts["matte"]:
         matte_end = opts["matte_end"] or opts["frame_end"]
@@ -480,6 +566,7 @@ def main() -> int:
             "fps": motion.FPS,
             "frame_end": matte_end,
             "animation": anim_report,
+            "qc_v2": qc_v2,
             "matte_dir": str(render_matte(opts["out"], matte_end)),
             "elapsed_s": round(time.time() - t_start, 1),
         }
@@ -504,6 +591,7 @@ def main() -> int:
         "frame_end": opts["frame_end"],
         "samples": opts["samples"],
         "animation": anim_report,
+        "qc_v2": qc_v2,
         "stills": stills,
         "video": str(video) if video else None,
         "elapsed_s": round(time.time() - t_start, 1),
