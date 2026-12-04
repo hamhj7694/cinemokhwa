@@ -77,6 +77,7 @@
 |---|---|---|
 | **M-C 제작 방식** | [`specs/MC_3D_ANIMATION_PIPELINE.md`](specs/MC_3D_ANIMATION_PIPELINE.md) | 최종 3D 렌더 정의·리깅/모션/리타기팅/일관성·M-C-01~05·기술 후보·오너 결정 |
 | **M-C 검증** | [`experiments/MC_3D_ANIMATION_VALIDATION.md`](experiments/MC_3D_ANIMATION_VALIDATION.md) | MCV-01~12, 108f 파일럿의 기술 검증 완료·육안 수용 대기 |
+| **M-C 육안 검수** | [`experiments/MC_3D_VISUAL_REVIEW.md`](experiments/MC_3D_VISUAL_REVIEW.md) | MCV-12 24fps 사용자 검수 체크리스트·결함 기록·verdict 템플릿 |
 | **M-C 모션 전략 비교 준비** | [`experiments/MC_3D_MOTION_STRATEGY_COMPARISON.md`](experiments/MC_3D_MOTION_STRATEGY_COMPARISON.md) | MCV-10 공정 비교 계약·후보 다운로드 게이트·측정표 |
 
 - M-C는 **최종 결과물이 3D 렌더인 캐릭터 애니메이션**이며, M-A 실사 프리비즈와 별개다.
